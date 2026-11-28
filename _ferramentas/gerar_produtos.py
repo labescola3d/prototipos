@@ -342,7 +342,7 @@ PRODUTOS = [
 E = html.escape
 BASE = os.path.join(os.path.dirname(__file__), "..", "_base")
 FONTES = ('<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900'
-          '&family=Roboto:wght@400;500;700&display=swap">')
+          '&family=Source+Sans+3:wght@400;500;700&display=swap">')
 
 
 ITENS_MENU = [("Catálogo", "catalogo/"), ("Como usar", "licenca/"), ("Contribuir", "contribuir/"), ("Sobre o Lab", "em-obras/")]

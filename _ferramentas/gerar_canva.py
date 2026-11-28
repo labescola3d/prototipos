@@ -40,7 +40,7 @@ body { background: #d9d9d9; }
 """
 
 CSS_INDICE = """
-body { margin: 0; background: #F2F2F2; color: #150E1F; font: 16px/1.6 "Roboto", system-ui, sans-serif; }
+body { margin: 0; background: #F2F2F2; color: #150E1F; font: 16px/1.6 "Source Sans 3", system-ui, sans-serif; }
 main { max-width: 920px; margin: 0 auto; padding: 36px 20px 64px; }
 h1 { font-family: "Big Shoulders Display", sans-serif; font-weight: 900; font-size: 48px; color: #3026AD; text-transform: uppercase; margin: 0 0 10px; }
 p { margin: 0 0 20px; }
@@ -114,7 +114,7 @@ def _render_indice() -> str:
         '<meta name="viewport" content="width=device-width, initial-scale=1">\n<meta name="robots" content="noindex">\n'
         '<title>Espelho para o Canva · Lab Escola 3D</title>\n'
         '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900'
-        '&family=Roboto:wght@400;500;700&display=swap">\n'
+        '&family=Source+Sans+3:wght@400;500;700&display=swap">\n'
         f'<style>{CSS_INDICE}</style>\n</head>\n<body>\n<main>\n'
         '<h1>Espelho estático para o Canva</h1>\n'
         '<p>Versão sem JavaScript, sem media queries e sem faixa alfa, com computador (1440 px) e celular (375 px) visíveis para importação no Canva do Lab Escola 3D.</p>\n'

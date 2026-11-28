@@ -101,6 +101,21 @@ class TestChecar(unittest.TestCase):
         self.assertNotIn("background:#E3630D;color:#fff", sobre)
         self.assertNotIn(".st.alfa{color:#E3630D}", sobre)
 
+    def test_fonte_de_corpo_unificada_em_source_sans_3(self):
+        raiz = os.path.dirname(os.path.dirname(BASE))
+        with open(os.path.join(raiz, "_base", "site.css"), encoding="utf-8") as f:
+            site = f.read()
+        with open(os.path.join(raiz, "_ferramentas", "gerar_produtos.py"), encoding="utf-8") as f:
+            prod_py = f.read()
+        with open(os.path.join(raiz, "_ferramentas", "gerar_canva.py"), encoding="utf-8") as f:
+            canva_py = f.read()
+        self.assertIn('--titulo: "Big Shoulders Display", sans-serif;', site)
+        self.assertIn('--corpo: "Source Sans 3", sans-serif;', site)
+        self.assertIn("Source+Sans+3", prod_py)
+        self.assertIn("Big+Shoulders+Display", prod_py)
+        self.assertNotIn("Roboto", prod_py)
+        self.assertNotIn("Roboto", canva_py)
+
     def test_card_externo_tem_credito_e_destino(self):
         self.assertIn("externo", rodar(BOA.replace(' data-autoria="Raiane"', "")))
         self.assertIn("externo", rodar(BOA.replace('href="https://ludopedia.com.br/jogo/x"', 'href="x/"')))
