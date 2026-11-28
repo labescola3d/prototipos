@@ -85,6 +85,22 @@ class TestChecar(unittest.TestCase):
         self.assertRegex(site, r"\.card \.tipo \{[^}]*color: var\(--laranja-texto\)")
         self.assertRegex(prod, r"\.frase \{[^}]*color: var\(--laranja-texto\)")
 
+    def test_botoes_e_selos_respeitam_contraste_aa(self):
+        raiz = os.path.dirname(os.path.dirname(BASE))
+        with open(os.path.join(raiz, "_base", "produto.css"), encoding="utf-8") as f:
+            prod = f.read()
+        with open(os.path.join(raiz, "_ferramentas", "gerar_institucionais.py"), encoding="utf-8") as f:
+            inst = f.read()
+        with open(os.path.join(raiz, "sobre", "index.html"), encoding="utf-8") as f:
+            sobre = f.read()
+        self.assertRegex(
+            prod,
+            r"\.baixar-bloco \.botao \{[^}]*background:\s*var\(--laranja-texto\)[^}]*border:\s*2px solid var\(--branco\)",
+        )
+        self.assertNotIn("background:#E3630D;color:#fff", inst)
+        self.assertNotIn("background:#E3630D;color:#fff", sobre)
+        self.assertNotIn(".st.alfa{color:#E3630D}", sobre)
+
     def test_card_externo_tem_credito_e_destino(self):
         self.assertIn("externo", rodar(BOA.replace(' data-autoria="Raiane"', "")))
         self.assertIn("externo", rodar(BOA.replace('href="https://ludopedia.com.br/jogo/x"', 'href="x/"')))

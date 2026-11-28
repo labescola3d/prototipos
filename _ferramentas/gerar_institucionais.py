@@ -17,7 +17,7 @@ h1,h2{font-family:'Big Shoulders Display',sans-serif;font-weight:700;color:#3026
 h1{font-size:44px;margin:8px 0 12px}h2{font-size:28px;margin:32px 0 10px}
 a{color:#3026AD}
 .crumb{font-size:14px;color:#555}
-.selo{display:inline-block;background:#E3630D;color:#fff;font-weight:700;font-size:13px;padding:3px 10px;border-radius:99px}
+.selo{display:inline-block;border:1px solid #3026AD;color:#3026AD;background:transparent;font-weight:700;font-size:13px;padding:3px 10px;border-radius:99px}
 .lead{font-size:19px}
 .tres{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
 .tres>div,.cartao{background:#fff;border-radius:10px;padding:16px 18px}
@@ -30,7 +30,7 @@ a{color:#3026AD}
 .tag{display:inline-block;font-size:12px;font-weight:700;border-radius:99px;padding:2px 9px;margin-bottom:6px;background:#E8E6F7;color:#3026AD}
 .tag.nao{background:#FBE5D6;color:#8A3A06}
 .copiar{display:block;background:#fff;border:2px dashed #3026AD;border-radius:8px;padding:12px;font-size:15px;margin:10px 0}
-.botao{display:inline-block;background:#E3630D;color:#fff;font-weight:700;text-decoration:none;padding:12px 22px;border-radius:99px;margin:10px 10px 0 0}
+.botao{display:inline-block;background:#3026AD;color:#F2F2F2;font-weight:700;text-decoration:none;padding:12px 22px;border-radius:99px;margin:10px 10px 0 0}
 .botao.contorno{background:#fff;color:#3026AD;border:2px solid #3026AD}
 .dois{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .check label{display:block;margin:8px 0}

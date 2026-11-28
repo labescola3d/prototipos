@@ -3,7 +3,7 @@
 .baixar-bloco { background: var(--roxo); color: var(--fundo); }
 .baixar-bloco h2 { color: var(--fundo); }
 .baixar-bloco .meta { font-size: 14px; line-height: 22px; color: var(--roxo-claro); }
-.baixar-bloco .botao { background: var(--laranja); color: var(--branco); }
+.baixar-bloco .botao { background: var(--laranja-texto); color: var(--branco); border: 2px solid var(--branco); }
 .baixar-bloco .botao img { width: 16px; height: 16px; display: inline-block; vertical-align: -3px; margin-right: 8px; }
 .baixar-bloco .lista a { display: block; color: var(--fundo); font-size: 15px; line-height: 22px; padding: 10px 0; border-bottom: 1px solid var(--roxo-claro); text-decoration: none; }
 .baixar-bloco .lista a span { color: var(--roxo-claro); font-size: 13px; }
