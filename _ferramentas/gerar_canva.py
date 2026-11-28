@@ -49,7 +49,7 @@ p { margin: 0 0 20px; }
 .item b { font-family: "Big Shoulders Display", sans-serif; font-size: 26px; color: #3026AD; text-transform: uppercase; display: block; }
 .item span { font-size: 14px; color: #6B6B6B; }
 .acoes { display: flex; gap: 10px; flex-wrap: wrap; }
-.btn { display: inline-block; background: #3026AD; color: #fff; text-decoration: none; font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase; padding: 11px 18px; }
+.btn { display: inline-block; background: #3026AD; color: #fff; border: 1px solid #3026AD; text-decoration: none; font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase; padding: 11px 18px; }
 .btn--claro { background: #F2F2F2; color: #3026AD; border: 1px solid #3026AD; }
 """
 
@@ -65,7 +65,7 @@ def _ajustar_caminhos_institucional(trecho: str, pasta: str) -> str:
 
 def render_institucional(titulo: str, corpo: str, ativo: str, pasta: str) -> str:
     """Envolve uma tela institucional em páginas 1440 px e 375 px sem @media."""
-    css_sem_media = re.sub(r"@media\([^)]*\)\{[^}]*(?:\{[^}]*\}[^}]*)*\}\s*", "", CSS)
+    css_sem_media = re.sub(r"@media\([^)]*\)\{[^{}]*(?:\{[^{}]*\}[^{}]*)*\}\s*", "", CSS)
     corpo_aj = _ajustar_caminhos_institucional(corpo, pasta)
     rodape_aj = _ajustar_caminhos_institucional(RODAPE, pasta)
     telas = []

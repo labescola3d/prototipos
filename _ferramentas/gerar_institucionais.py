@@ -30,7 +30,7 @@ a{color:#3026AD}
 .tag{display:inline-block;font-size:12px;font-weight:700;border-radius:99px;padding:2px 9px;margin-bottom:6px;background:#E8E6F7;color:#3026AD}
 .tag.nao{background:#FBE5D6;color:#8A3A06}
 .copiar{display:block;background:#fff;border:2px dashed #3026AD;border-radius:8px;padding:12px;font-size:15px;margin:10px 0}
-.botao{display:inline-block;background:#3026AD;color:#F2F2F2;font-size:13px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;text-decoration:none;padding:14px 24px;border-radius:0;margin:10px 10px 0 0}
+.botao{display:inline-block;background:#3026AD;color:#F2F2F2;border:1px solid #3026AD;font-size:13px;font-weight:700;letter-spacing:1.5px;line-height:14px;text-transform:uppercase;text-decoration:none;padding:14px 24px;border-radius:0;margin:10px 10px 0 0}
 .botao.contorno{background:#F2F2F2;color:#3026AD;border:1px solid #3026AD}
 .dois{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .check label{display:block;margin:8px 0}

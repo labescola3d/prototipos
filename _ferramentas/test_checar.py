@@ -132,6 +132,16 @@ class TestChecar(unittest.TestCase):
         self.assertIn("background:#F2F2F2", sobre)
         self.assertIn("border-bottom:1px solid #3026AD", sobre)
         self.assertRegex(sobre, r"\.selo\{[^}]*border:1px solid #3026AD")
+        self.assertRegex(inst_css, r"\.botao\{[^}]*border:1px solid #3026AD")
+        for ed in (
+            os.path.join(raiz, "catalogo", "expedicao-sonora", "editor", "index.html"),
+            os.path.join(raiz, "catalogo", "investigadoras-do-conhecimento", "editor", "index.html"),
+        ):
+            with open(ed, encoding="utf-8") as f:
+                ed_html = f.read()
+            self.assertIn("background:#F2F2F2", ed_html, ed)
+            self.assertIn("border-bottom:1px solid #3026AD", ed_html, ed)
+            self.assertIn("#B34D00", ed_html, ed)
 
     def test_card_externo_tem_credito_e_destino(self):
         self.assertIn("externo", rodar(BOA.replace(' data-autoria="Raiane"', "")))
