@@ -342,7 +342,7 @@ PRODUTOS = [
 E = html.escape
 BASE = os.path.join(os.path.dirname(__file__), "..", "_base")
 FONTES = ('<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900'
-          '&family=Roboto:wght@400;500;700&display=swap">')
+          '&family=Source+Sans+3:wght@400;500;700&display=swap">')
 
 
 ITENS_MENU = [("Catálogo", "catalogo/"), ("Como usar", "licenca/"), ("Contribuir", "contribuir/"), ("Sobre o Lab", "em-obras/")]
@@ -361,10 +361,10 @@ def menu(raiz, ativo="", cel=False):
 
 def cabecalho_simples(raiz, ativo=""):
     """Cabeçalho das páginas que não vêm do gerador de telas (Sobre, Licença, editores...): logo + o mesmo menu."""
-    links = "".join(f'<a href="{raiz}{h}" style="color:{"#fff" if n == ativo else "#3026AD"};background:{"#3026AD" if n == ativo else "transparent"};'
-                    f'text-decoration:none;font-weight:700;padding:8px 12px;border-radius:6px">{n}</a>' for n, h in ITENS_MENU)
-    return ('<header class="cab" style="background:#fff;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;'
-            'padding:10px 16px;font:15px/1.3 system-ui,sans-serif;border-bottom:1px solid #E5E5E5">'
+    links = "".join(f'<a href="{raiz}{h}" style="color:{"#F2F2F2" if n == ativo else "#3026AD"};background:{"#3026AD" if n == ativo else "transparent"};'
+                    f'text-decoration:none;font-weight:700;padding:8px 12px;border-radius:0">{n}</a>' for n, h in ITENS_MENU)
+    return ('<header class="cab" style="background:#F2F2F2;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;'
+            'padding:12px 20px;font:14px/1.3 \'Source Sans 3\',system-ui,sans-serif;border-bottom:1px solid #3026AD">'
             f'<a href="{raiz}"><img src="{LOGO}" alt="Lab Escola 3D — início" style="height:44px;width:auto;display:block"></a>'
             f'<nav style="display:flex;flex-wrap:wrap;gap:4px">{links}</nav></header>')
 

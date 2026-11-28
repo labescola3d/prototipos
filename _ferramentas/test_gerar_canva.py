@@ -85,6 +85,8 @@ class TestGerarCanva(unittest.TestCase):
         licenca = ler(os.path.join("canva", "licenca", "index.html"))
         self.assertIn("Licença e como usar", licenca)
         self.assertIn('id="canva"', licenca)
+        self.assertNotIn("h1{font-size:36px}", licenca)
+        self.assertNotIn("}}", licenca)
 
         contribuir = ler(os.path.join("canva", "contribuir", "index.html"))
         self.assertIn("labescola3d@gmail.com", contribuir)

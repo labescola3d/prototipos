@@ -40,7 +40,7 @@ body { background: #d9d9d9; }
 """
 
 CSS_INDICE = """
-body { margin: 0; background: #F2F2F2; color: #150E1F; font: 16px/1.6 "Roboto", system-ui, sans-serif; }
+body { margin: 0; background: #F2F2F2; color: #150E1F; font: 16px/1.6 "Source Sans 3", system-ui, sans-serif; }
 main { max-width: 920px; margin: 0 auto; padding: 36px 20px 64px; }
 h1 { font-family: "Big Shoulders Display", sans-serif; font-weight: 900; font-size: 48px; color: #3026AD; text-transform: uppercase; margin: 0 0 10px; }
 p { margin: 0 0 20px; }
@@ -49,7 +49,7 @@ p { margin: 0 0 20px; }
 .item b { font-family: "Big Shoulders Display", sans-serif; font-size: 26px; color: #3026AD; text-transform: uppercase; display: block; }
 .item span { font-size: 14px; color: #6B6B6B; }
 .acoes { display: flex; gap: 10px; flex-wrap: wrap; }
-.btn { display: inline-block; background: #3026AD; color: #fff; text-decoration: none; font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase; padding: 11px 18px; }
+.btn { display: inline-block; background: #3026AD; color: #fff; border: 1px solid #3026AD; text-decoration: none; font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase; padding: 11px 18px; }
 .btn--claro { background: #F2F2F2; color: #3026AD; border: 1px solid #3026AD; }
 """
 
@@ -65,7 +65,7 @@ def _ajustar_caminhos_institucional(trecho: str, pasta: str) -> str:
 
 def render_institucional(titulo: str, corpo: str, ativo: str, pasta: str) -> str:
     """Envolve uma tela institucional em páginas 1440 px e 375 px sem @media."""
-    css_sem_media = re.sub(r"@media\([^)]*\)\{[^}]*(?:\{[^}]*\}[^}]*)*\}\s*", "", CSS)
+    css_sem_media = re.sub(r"@media\([^)]*\)\{[^{}]*(?:\{[^{}]*\}[^{}]*)*\}\s*", "", CSS)
     corpo_aj = _ajustar_caminhos_institucional(corpo, pasta)
     rodape_aj = _ajustar_caminhos_institucional(RODAPE, pasta)
     telas = []
@@ -114,7 +114,7 @@ def _render_indice() -> str:
         '<meta name="viewport" content="width=device-width, initial-scale=1">\n<meta name="robots" content="noindex">\n'
         '<title>Espelho para o Canva · Lab Escola 3D</title>\n'
         '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900'
-        '&family=Roboto:wght@400;500;700&display=swap">\n'
+        '&family=Source+Sans+3:wght@400;500;700&display=swap">\n'
         f'<style>{CSS_INDICE}</style>\n</head>\n<body>\n<main>\n'
         '<h1>Espelho estático para o Canva</h1>\n'
         '<p>Versão sem JavaScript, sem media queries e sem faixa alfa, com computador (1440 px) e celular (375 px) visíveis para importação no Canva do Lab Escola 3D.</p>\n'

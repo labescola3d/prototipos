@@ -85,6 +85,64 @@ class TestChecar(unittest.TestCase):
         self.assertRegex(site, r"\.card \.tipo \{[^}]*color: var\(--laranja-texto\)")
         self.assertRegex(prod, r"\.frase \{[^}]*color: var\(--laranja-texto\)")
 
+    def test_botoes_e_selos_respeitam_contraste_aa(self):
+        raiz = os.path.dirname(os.path.dirname(BASE))
+        with open(os.path.join(raiz, "_base", "produto.css"), encoding="utf-8") as f:
+            prod = f.read()
+        with open(os.path.join(raiz, "_ferramentas", "gerar_institucionais.py"), encoding="utf-8") as f:
+            inst = f.read()
+        with open(os.path.join(raiz, "sobre", "index.html"), encoding="utf-8") as f:
+            sobre = f.read()
+        self.assertRegex(
+            prod,
+            r"\.baixar-bloco \.botao \{[^}]*background:\s*var\(--laranja-texto\)[^}]*border:\s*2px solid var\(--branco\)",
+        )
+        self.assertNotIn("background:#E3630D;color:#fff", inst)
+        self.assertNotIn("background:#E3630D;color:#fff", sobre)
+        self.assertNotIn(".st.alfa{color:#E3630D}", sobre)
+
+    def test_fonte_de_corpo_unificada_em_source_sans_3(self):
+        raiz = os.path.dirname(os.path.dirname(BASE))
+        with open(os.path.join(raiz, "_base", "site.css"), encoding="utf-8") as f:
+            site = f.read()
+        with open(os.path.join(raiz, "_ferramentas", "gerar_produtos.py"), encoding="utf-8") as f:
+            prod_py = f.read()
+        with open(os.path.join(raiz, "_ferramentas", "gerar_canva.py"), encoding="utf-8") as f:
+            canva_py = f.read()
+        self.assertIn('--titulo: "Big Shoulders Display", sans-serif;', site)
+        self.assertIn('--corpo: "Source Sans 3", sans-serif;', site)
+        self.assertIn("Source+Sans+3", prod_py)
+        self.assertIn("Big+Shoulders+Display", prod_py)
+        self.assertNotIn("Roboto", prod_py)
+        self.assertNotIn("Roboto", canva_py)
+
+    def test_cabecalho_e_botoes_institucionais_alinhados_ao_site(self):
+        from gerar_institucionais import CSS as inst_css
+        from gerar_produtos import cabecalho_simples
+
+        cab = cabecalho_simples("../", "Como usar")
+        self.assertIn("background:#F2F2F2", cab)
+        self.assertIn("border-bottom:1px solid #3026AD", cab)
+        self.assertIn("'Source Sans 3'", cab)
+        self.assertRegex(inst_css, r"\.botao\{[^}]*background:#3026AD[^}]*letter-spacing:")
+        self.assertRegex(inst_css, r"\.selo\{[^}]*border:1px solid #3026AD")
+        raiz = os.path.dirname(os.path.dirname(BASE))
+        with open(os.path.join(raiz, "sobre", "index.html"), encoding="utf-8") as f:
+            sobre = f.read()
+        self.assertIn("background:#F2F2F2", sobre)
+        self.assertIn("border-bottom:1px solid #3026AD", sobre)
+        self.assertRegex(sobre, r"\.selo\{[^}]*border:1px solid #3026AD")
+        self.assertRegex(inst_css, r"\.botao\{[^}]*border:1px solid #3026AD")
+        for ed in (
+            os.path.join(raiz, "catalogo", "expedicao-sonora", "editor", "index.html"),
+            os.path.join(raiz, "catalogo", "investigadoras-do-conhecimento", "editor", "index.html"),
+        ):
+            with open(ed, encoding="utf-8") as f:
+                ed_html = f.read()
+            self.assertIn("background:#F2F2F2", ed_html, ed)
+            self.assertIn("border-bottom:1px solid #3026AD", ed_html, ed)
+            self.assertIn("#B34D00", ed_html, ed)
+
     def test_card_externo_tem_credito_e_destino(self):
         self.assertIn("externo", rodar(BOA.replace(' data-autoria="Raiane"', "")))
         self.assertIn("externo", rodar(BOA.replace('href="https://ludopedia.com.br/jogo/x"', 'href="x/"')))
