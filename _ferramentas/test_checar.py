@@ -116,6 +116,23 @@ class TestChecar(unittest.TestCase):
         self.assertNotIn("Roboto", prod_py)
         self.assertNotIn("Roboto", canva_py)
 
+    def test_cabecalho_e_botoes_institucionais_alinhados_ao_site(self):
+        from gerar_institucionais import CSS as inst_css
+        from gerar_produtos import cabecalho_simples
+
+        cab = cabecalho_simples("../", "Como usar")
+        self.assertIn("background:#F2F2F2", cab)
+        self.assertIn("border-bottom:1px solid #3026AD", cab)
+        self.assertIn("'Source Sans 3'", cab)
+        self.assertRegex(inst_css, r"\.botao\{[^}]*background:#3026AD[^}]*letter-spacing:")
+        self.assertRegex(inst_css, r"\.selo\{[^}]*border:1px solid #3026AD")
+        raiz = os.path.dirname(os.path.dirname(BASE))
+        with open(os.path.join(raiz, "sobre", "index.html"), encoding="utf-8") as f:
+            sobre = f.read()
+        self.assertIn("background:#F2F2F2", sobre)
+        self.assertIn("border-bottom:1px solid #3026AD", sobre)
+        self.assertRegex(sobre, r"\.selo\{[^}]*border:1px solid #3026AD")
+
     def test_card_externo_tem_credito_e_destino(self):
         self.assertIn("externo", rodar(BOA.replace(' data-autoria="Raiane"', "")))
         self.assertIn("externo", rodar(BOA.replace('href="https://ludopedia.com.br/jogo/x"', 'href="x/"')))
