@@ -62,7 +62,7 @@ def render_manuais(raiz_rel: str = "../", modo_site: bool = True, com_faixa: boo
             + '<div class="faixa"><span class="selo">Coleção · 2025</span><h1 style="margin-top:16px">Manual Maker</h1>'
               '<p>Guias gratuitos para levar a cultura maker, o Arduino, o Micro:bit, a impressão 3D e a horta escolar para a sala de aula. '
               'Cada volume pode ser usado sozinho.</p></div>'
-            + '<div class="bloco"><div class="volumes">' + "".join(_volume(v, r) for v in VOLUMES) + "</div>"
+            + '<div class="bloco"><h2 class="sr-only">Volumes da coleção</h2><div class="volumes">' + "".join(_volume(v, r) for v in VOLUMES) + "</div>"
             + f'<p class="meta" style="margin-top:24px">{E(LICENCA)} <a href="{r}licenca/" style="color:inherit">Como usar →</a></p></div>'
             + '<div class="bloco"><h2>De onde veio</h2><p>Produzido pelo Lab Escola 3D a partir das formações nos GETs. '
               'Créditos: equipe do projeto de extensão Lab Escola 3D (UFRJ/COPPE), 2025.</p></div>'

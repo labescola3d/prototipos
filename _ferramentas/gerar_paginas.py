@@ -41,6 +41,7 @@ a.numero:hover span, a.numero:focus-visible span { text-decoration: underline; }
 .filtros button[aria-pressed="true"] { background: var(--roxo); color: var(--fundo); }
 .filtrar summary { cursor: pointer; font-weight: 700; color: var(--roxo); padding: 6px 0 12px; }
 .vazio p { margin-bottom: 14px; }
+.contagem { font-size: 14px; color: var(--cinza); margin: 0 0 16px; }
 .cards { display: grid; }
 .card[hidden] { display: none; }
 .card.externo { border-style: dashed; }
@@ -81,14 +82,15 @@ FILTRO_JS = r"""<script>
   function norm(s) { return s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase(); }
   document.querySelectorAll('.tela').forEach(function (tela) {
     var caixa = tela.querySelector('.filtros'); if (!caixa) return;
-    var busca = tela.querySelector('.busca'), vazio = tela.querySelector('.vazio');
+    var busca = tela.querySelector('.busca'), vazio = tela.querySelector('.vazio'), contagem = tela.querySelector('.contagem');
+    var cards = tela.querySelectorAll('.cards .card'), total = cards.length;
     function aplicar() {
       var ativos = {};
       caixa.querySelectorAll('button[aria-pressed="true"]').forEach(function (b) {
         (ativos[b.dataset.campo] = ativos[b.dataset.campo] || []).push(b.dataset.valor);
       });
       var termos = busca ? norm(busca.value.trim()).split(/\s+/).filter(Boolean) : [], vistos = 0;
-      tela.querySelectorAll('.cards .card').forEach(function (c) {
+      cards.forEach(function (c) {
         var ok = Object.keys(ativos).every(function (campo) {
           var tem = (c.dataset[campo] || '').split('|');
           return ativos[campo].some(function (v) { return tem.indexOf(v) >= 0; });
@@ -96,6 +98,7 @@ FILTRO_JS = r"""<script>
         c.hidden = !ok; if (ok) vistos++;
       });
       if (vazio) vazio.hidden = vistos > 0;
+      if (contagem) contagem.textContent = 'Mostrando ' + vistos + ' de ' + total + (vistos === 1 ? ' resultado' : ' resultados');
     }
     caixa.addEventListener('click', function (ev) {
       var b = ev.target.closest('button[data-campo]'); if (!b) return;
@@ -246,6 +249,8 @@ def render_catalogo(raiz_rel: str = "../", prefixo_card: str = "", catalogo_href
               '<p>Jogos, oficinas, peças 3D e manuais criados pelo Lab Escola 3D com escolas públicas do Rio. Tudo gratuito, para baixar e adaptar.</p></div>'
             + _numeros(cards, catalogo_href)
             + '<div class="bloco">' + _filtros(tela)
+            + '<h2 class="sr-only">Materiais disponíveis</h2>'
+            + f'<p class="contagem" role="status" aria-live="polite">Mostrando {len(cards)} de {len(cards)} resultados</p>'
             + '<div class="vazio" hidden><p>Nenhum material com esses filtros.</p>'
               '<button type="button" class="botao botao--claro limpar">Limpar filtros</button></div>'
             + '<div class="cards">' + "".join(card(c, prefixo=prefixo_card, raiz=raiz_rel) for c in cards) + "</div></div>"
