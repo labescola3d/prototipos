@@ -212,6 +212,7 @@ class TestChecar(unittest.TestCase):
         for css_txt in (site, prod, inst_css, sobre):
             self.assertIn(":focus-visible", css_txt)
             self.assertRegex(css_txt, r"min-height:\s*24px")
+        self.assertIn(".passos a:focus-visible{outline:3px solid #fff;outline-offset:2px}", inst_css)
         self.assertNotIn("@media", render_institucional("T", "<p>X</p>", "", "licenca"))
 
     def test_card_externo_tem_credito_e_destino(self):
