@@ -353,20 +353,25 @@ def menu(raiz, ativo="", cel=False):
     links = "".join(f'<a class="ativo" href="{raiz}{h}">{n}</a>' if n == ativo else f'<a href="{raiz}{h}">{n}</a>'
                     for n, h in ITENS_MENU)
     if cel:
-        return (f'<details class="menu-cel"><summary><img class="icone" src="{raiz}_base/icones/menu.svg" alt="Abrir o menu">'
-                f'</summary><nav>{links}</nav></details>')
-    return (f'<nav class="menu">{links}<a href="{raiz}em-obras/"><img class="icone" src="{raiz}_base/icones/lupa.svg" '
-            f'alt="Buscar no catálogo (em obras)"></a></nav>')
+        return (f'<div class="acoes-cel"><a class="lupa" href="{raiz}catalogo/?buscar=1#busca-cel">'
+                f'<img class="icone" src="{raiz}_base/icones/lupa.svg" alt="Buscar no catálogo"></a>'
+                f'<details class="menu-cel"><summary><img class="icone" src="{raiz}_base/icones/menu.svg" alt="Abrir o menu">'
+                f'</summary><nav>{links}</nav></details></div>')
+    return (f'<nav class="menu">{links}<a class="lupa" href="{raiz}catalogo/?buscar=1#busca-pc">'
+            f'<img class="icone" src="{raiz}_base/icones/lupa.svg" alt="Buscar no catálogo"></a></nav>')
 
 
 def cabecalho_simples(raiz, ativo=""):
     """Cabeçalho das páginas que não vêm do gerador de telas (Sobre, Licença, editores...): logo + o mesmo menu."""
     links = "".join(f'<a href="{raiz}{h}" style="color:{"#F2F2F2" if n == ativo else "#3026AD"};background:{"#3026AD" if n == ativo else "transparent"};'
                     f'text-decoration:none;font-weight:700;padding:8px 12px;border-radius:0">{n}</a>' for n, h in ITENS_MENU)
+    lupa = (f'<a class="lupa" href="{raiz}catalogo/?buscar=1" '
+            f'style="display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding:8px">'
+            f'<img src="{raiz}_base/icones/lupa.svg" alt="Buscar no catálogo" style="width:20px;height:20px;display:block"></a>')
     return ('<header class="cab" style="background:#F2F2F2;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;'
             'padding:12px 20px;font:14px/1.3 \'Source Sans 3\',system-ui,sans-serif;border-bottom:1px solid #3026AD">'
             f'<a href="{raiz}"><img src="{LOGO}" alt="Lab Escola 3D — início" style="height:44px;width:auto;display:block"></a>'
-            f'<nav style="display:flex;flex-wrap:wrap;gap:4px">{links}</nav></header>')
+            f'<nav style="display:flex;flex-wrap:wrap;gap:4px;align-items:center">{links}{lupa}</nav></header>')
 
 
 CSS_MODO_SITE = """
@@ -378,7 +383,8 @@ CSS_MODO_SITE = """
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; } }
 """
 
-CSS_MENU_CEL = """.menu-cel { position: relative; } .menu-cel summary { list-style: none; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; padding: 10px; } .menu-cel summary::-webkit-details-marker { display: none; }
+CSS_MENU_CEL = """.acoes-cel { display: flex; align-items: center; gap: 4px; } .acoes-cel .lupa { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; }
+.menu-cel { position: relative; } .menu-cel summary { list-style: none; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; padding: 10px; } .menu-cel summary::-webkit-details-marker { display: none; }
 .menu-cel nav { position: absolute; right: 0; top: 44px; background: #fff; box-shadow: 0 4px 16px rgba(0,0,0,.15); border-radius: 10px;
   display: flex; flex-direction: column; min-width: 190px; z-index: 10; }
 .menu-cel nav a { padding: 14px 18px; color: var(--roxo); text-decoration: none; font-weight: 700; border-bottom: 1px solid #eee; }

@@ -107,10 +107,14 @@ FILTRO_JS = r"""<script>
       aplicar();
     });
     if (busca) busca.addEventListener('input', aplicar);
-    var tipo = new URLSearchParams(location.search).get('tipo');  // atalho da faixa de números
+    var params = new URLSearchParams(location.search);
+    var tipo = params.get('tipo');  // atalho da faixa de números
     if (tipo) {
       var alvo = caixa.querySelector('button[data-campo="tipo"][data-valor="' + tipo + '"]');
       if (alvo) { alvo.setAttribute('aria-pressed', 'true'); aplicar(); }
+    }
+    if (busca && (params.get('buscar') === '1' || location.hash === '#' + busca.id) && tela.offsetParent !== null) {
+      busca.focus();
     }
     var limpar = tela.querySelector('.limpar');
     if (limpar) limpar.addEventListener('click', function () {
@@ -196,7 +200,7 @@ def _filtros(tela: str) -> str:
         + "</fieldset>"
         for g, campo, rot, valores in GRUPOS)
     caixa = f'<div class="filtros">{grupos}</div>'
-    busca = '<input type="search" class="busca" aria-label="Buscar no catálogo" placeholder="Buscar: costura, matemática, 6º ano…">'
+    busca = f'<input type="search" id="busca-{tela}" class="busca" aria-label="Buscar no catálogo" placeholder="Buscar: costura, matemática, 6º ano…">'
     if tela == "cel":
         return busca + f'<details class="filtrar"><summary>Filtrar</summary>{caixa}</details>'
     return busca + caixa

@@ -49,6 +49,7 @@ p { font-size: 16px; line-height: 29.71px; }
 .menu { display: flex; align-items: center; gap: 32px; }
 .menu a { font-size: 14px; font-weight: 500; color: var(--roxo); text-decoration: none; }
 .menu .ativo { background: var(--roxo); color: var(--fundo); padding: 16px 20px; }
+.menu .lupa { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; }
 .icone { width: 20px; height: 20px; }
 
 /* Faixa gráfica decorativa sob o topo */
