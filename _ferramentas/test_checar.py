@@ -249,6 +249,31 @@ class TestChecar(unittest.TestCase):
             h.write('<section data-document-role="page" data-label="a"><img class="capa" src="capas/x.jpg" alt="x"></section>')
         self.assertEqual(checar(f), [])
 
+    def test_hero_usa_elementos_visuais_locais_sem_template_externo(self):
+        import re
+        from gerar_manuais import render_manuais
+        from gerar_paginas import render_catalogo, render_home
+        from gerar_produtos import PRODUTOS, pagina as prod_pagina
+
+        with open(BASE, encoding="utf-8") as f:
+            site_css = f.read()
+        self.assertNotIn("template.svg", site_css)
+
+        for nome, html in (
+            ("home", render_home()),
+            ("catalogo", render_catalogo()),
+            ("produto", prod_pagina(PRODUTOS[0])),
+            ("manuais", render_manuais()),
+        ):
+            blocos = re.findall(r'<div class="onda"[^>]*>.*?</div>', html, flags=re.S)
+            self.assertEqual(len(blocos), 2, f"{nome}: esperado 2 blocos .onda (pc e cel)")
+            for bloco in blocos:
+                self.assertIn("padrao-icones_roxo.svg", bloco, nome)
+                self.assertIn("mosaico-triangulos.svg", bloco, nome)
+                self.assertIn('alt=""', bloco, nome)
+                self.assertIn('aria-hidden="true"', bloco, nome)
+                self.assertNotIn('class="capa"', bloco, nome)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -11,7 +11,7 @@ import unicodedata
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from catalogo import A_CONFIRMAR, COMPLEXIDADES, DISCIPLINAS, ETAPAS, TEMPOS, TIPOS, carregar  # noqa: E402
-from gerar_produtos import LOGO, estilo, faixa_alfa, menu  # noqa: E402
+from gerar_produtos import LOGO, estilo, faixa_alfa, menu, onda_hero  # noqa: E402
 
 E = html.escape
 DESTAQUES = ["investigadoras-do-conhecimento", "expedicao-sonora", "oficina-de-gamificacao", "antropolojogo"]
@@ -205,7 +205,7 @@ def _topo(tela, raiz, ativo, com_pular=True):
     pular = f'<a class="pular" href="#conteudo-{tela}">Ir para o conteúdo</a>' if com_pular else ""
     nav = menu(raiz, ativo, cel=(tela != "pc"))
     return (f'{pular}<header class="topo"><a href="{raiz or "./"}"><img class="logo" src="{LOGO}" alt="Lab Escola 3D"></a>{nav}</header>'
-            '<div class="onda"></div>')
+            f'{onda_hero(raiz)}')
 
 
 def _rodape(raiz):

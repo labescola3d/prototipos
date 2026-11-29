@@ -403,6 +403,17 @@ def faixa_alfa(raiz):
             f'Lab Escola 3D · <a href="{raiz}sobre/" style="color:#FFFFFF">o que é este protótipo</a></div>')
 
 
+def onda_hero(raiz: str) -> str:
+    """Faixa gráfica decorativa sob o cabeçalho com padrão de ícones e mosaico 2026."""
+    base = f"{raiz}identidade/elementos/canva-2026"
+    return (
+        '<div class="onda" aria-hidden="true">'
+        f'<img class="padrao-topo" src="{base}/padrao-icones_roxo.svg" alt="">'
+        f'<img class="mosaico-topo" src="{base}/mosaico-triangulos.svg" alt="">'
+        '</div>'
+    )
+
+
 def estilo(*nomes, extra="", modo_site=True):
     """CSS embutido na página: o Canva ignora folha de estilo externa."""
     css = "".join(open(os.path.join(BASE, n), encoding="utf-8").read() for n in nomes)
@@ -501,7 +512,7 @@ def _tela(p, tela, prefixo_local="", raiz="../../", com_pular=True):
     partes = [
         f'<section class="tela tela--{tela}" data-document-role="page" data-label="Produto · {E(p["titulo"])} · {rotulo}">',
         f'{pular}<header class="topo"><a href="{raiz}"><img class="logo" src="{LOGO}" alt="Lab Escola 3D"></a>{nav}</header>',
-        '<div class="onda"></div>',
+        onda_hero(raiz),
         f'<main id="conteudo-{tela}" tabindex="-1">',
         *(
             [f'<div class="heroi">{cabecalho_heroi}{midia}</div>', acao]
