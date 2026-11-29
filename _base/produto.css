@@ -1,6 +1,8 @@
 /* Página de produto — estrutura do desenho §6, igual para todos os produtos. */
 .frase { color: var(--laranja-texto); font-size: 20px; line-height: 28px; margin-top: 12px; }
-.baixar-bloco { background: var(--roxo); color: var(--fundo); }
+.baixar-bloco { position: relative; overflow: hidden; background: var(--roxo); color: var(--fundo); }
+.baixar-bloco > :not(.decor-canto) { position: relative; z-index: 1; }
+.decor-canto { position: absolute; top: 0; right: 0; width: 180px; height: 180px; opacity: 0.08; pointer-events: none; z-index: 0; }
 .baixar-bloco h2 { color: var(--fundo); }
 .baixar-bloco .meta { font-size: 14px; line-height: 22px; color: var(--roxo-claro); }
 .baixar-bloco .botao { background: var(--laranja-texto); color: var(--branco); border: 2px solid var(--branco); }

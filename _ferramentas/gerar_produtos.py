@@ -403,6 +403,17 @@ def faixa_alfa(raiz):
             f'Lab Escola 3D · <a href="{raiz}sobre/" style="color:#FFFFFF">o que é este protótipo</a></div>')
 
 
+def onda_hero(raiz: str) -> str:
+    """Faixa gráfica decorativa sob o cabeçalho com padrão de ícones e mosaico 2026."""
+    base = f"{raiz}identidade/elementos/canva-2026"
+    return (
+        '<div class="onda" aria-hidden="true">'
+        f'<img class="padrao-topo" src="{base}/padrao-icones_roxo.svg" alt="">'
+        f'<img class="mosaico-topo" src="{base}/mosaico-triangulos.svg" alt="">'
+        '</div>'
+    )
+
+
 def estilo(*nomes, extra="", modo_site=True):
     """CSS embutido na página: o Canva ignora folha de estilo externa."""
     css = "".join(open(os.path.join(BASE, n), encoding="utf-8").read() for n in nomes)
@@ -410,9 +421,15 @@ def estilo(*nomes, extra="", modo_site=True):
     return f"{FONTES}\n<style>\n{css}{css_modo}{extra}</style>"
 
 
+def _decor_canto(raiz: str) -> str:
+    """Ícone de marca d'água no canto superior direito de blocos roxos."""
+    return f'<img class="decor-canto" src="{raiz}identidade/elementos/canva-2026/canto-icone.svg" alt="" aria-hidden="true">'
+
+
 def _baixar(p, tela, prefixo_local="", raiz="../../"):
     b = p["baixar"]
     meta = f'<p class="meta">{E(p.get("licenca", LICENCA))} <a href="{raiz}licenca/" style="color:inherit">Como usar →</a></p>'
+    decor = _decor_canto(raiz)
     if "arquivos" in b and len(b["arquivos"]) == 1:
         rot, url, info = b["arquivos"][0]
         botao = (f'<a class="botao botao--grande baixar" href="{E(_resolver_href(url, prefixo_local))}">'
@@ -422,7 +439,7 @@ def _baixar(p, tela, prefixo_local="", raiz="../../"):
             er, eu, ei = b["editor"]
             botao += (f'<p class="meta" style="margin-top:12px"><a class="editor" href="{E(_resolver_href(eu, prefixo_local))}" '
                       f'style="color:inherit;font-weight:700">{E(er)} →</a><br>{E(ei)}</p>')
-        return f'<div class="baixar-bloco"><div>{texto}</div><div>{botao}</div></div>'
+        return f'<div class="baixar-bloco">{decor}<div>{texto}</div><div>{botao}</div></div>'
     if "arquivos" in b:
         links = "".join(f'<a class="baixar" href="{E(_resolver_href(u, prefixo_local))}">{E(r)} <span>· {E(i)}</span></a>'
                         for r, u, i in b["arquivos"])
@@ -430,24 +447,24 @@ def _baixar(p, tela, prefixo_local="", raiz="../../"):
             er, eu, ei = b["editor"]
             links += (f'<p class="meta" style="margin-top:12px"><a class="editor" href="{E(_resolver_href(eu, prefixo_local))}" '
                       f'style="color:inherit;font-weight:700">{E(er)} →</a><br>{E(ei)}</p>')
-        return (f'<div class="baixar-bloco"><div><h2>{E(b["titulo"])}</h2>{meta}</div>'
+        return (f'<div class="baixar-bloco">{decor}<div><h2>{E(b["titulo"])}</h2>{meta}</div>'
                 f'<div class="lista">{links}</div></div>')
     editor = ""
     if "editor" in b:  # editor no navegador, mesmo sem arquivo para baixar
         er, eu, ei = b["editor"]
         editor = (f'<p class="meta" style="margin-top:12px"><a class="editor" href="{E(_resolver_href(eu, prefixo_local))}" '
                   f'style="color:inherit;font-weight:700">{E(er)} →</a><br>{E(ei)}</p>')
-    return (f'<div class="baixar-bloco"><div><h2>{E(b["titulo"])}</h2>{meta}</div>'
+    return (f'<div class="baixar-bloco">{decor}<div><h2>{E(b["titulo"])}</h2>{meta}</div>'
             f'<div><p class="aviso">{E(b["aviso"])}</p>{editor}</div></div>')
 
 
-def _contato(p, prefixo_local="") -> str:
+def _contato(p, prefixo_local="", raiz="../../") -> str:
     """Página de relato: no lugar do bloco de baixar, um convite (ex.: pedir uma visita) e os links do percurso."""
     titulo, texto, link = p["contato"]
     acao = f'<a class="botao botao--grande" href="{E(_resolver_href(link, prefixo_local))}">Entrar em contato</a>' if link else ""
     links = "".join(f'<a class="baixar-link" href="{E(_resolver_href(h, prefixo_local))}">{E(r)} →</a>' for r, h in p.get("links", []))
     lista = f'<div class="lista">{links}</div>' if links else ""
-    return (f'<div class="baixar-bloco"><div><h2>{E(titulo)}</h2><p class="meta">{E(texto)}</p>{acao}</div>'
+    return (f'<div class="baixar-bloco">{_decor_canto(raiz)}<div><h2>{E(titulo)}</h2><p class="meta">{E(texto)}</p>{acao}</div>'
             f'{lista}</div>')
 
 
@@ -496,12 +513,12 @@ def _tela(p, tela, prefixo_local="", raiz="../../", com_pular=True):
         f'<h1 style="margin-top:16px">{E(p["titulo"])}</h1><p class="frase">{E(p["frase"])}</p></div>'
     )
     midia = _midia(p, raiz=raiz)
-    acao = (_contato(p, prefixo_local=prefixo_local) if "contato" in p
+    acao = (_contato(p, prefixo_local=prefixo_local, raiz=raiz) if "contato" in p
             else _baixar(p, tela, prefixo_local=prefixo_local, raiz=raiz))
     partes = [
         f'<section class="tela tela--{tela}" data-document-role="page" data-label="Produto · {E(p["titulo"])} · {rotulo}">',
         f'{pular}<header class="topo"><a href="{raiz}"><img class="logo" src="{LOGO}" alt="Lab Escola 3D"></a>{nav}</header>',
-        '<div class="onda"></div>',
+        onda_hero(raiz),
         f'<main id="conteudo-{tela}" tabindex="-1">',
         *(
             [f'<div class="heroi">{cabecalho_heroi}{midia}</div>', acao]

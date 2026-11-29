@@ -17,7 +17,9 @@ a{color:#3026AD}
 .tres{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
 .tres>div,.cartao{background:#fff;border-radius:10px;padding:16px 18px}
 .tres b{display:block;font-family:'Big Shoulders Display',sans-serif;font-size:22px;color:#3026AD}
-.passos{background:#3026AD;color:#fff;border-radius:10px;padding:18px 22px}
+.passos{position:relative;overflow:hidden;background:#3026AD;color:#fff;border-radius:10px;padding:18px 22px}
+.passos>:not(.decor-canto){position:relative;z-index:1}
+.decor-canto{position:absolute;top:0;right:0;width:150px;height:150px;opacity:.08;pointer-events:none;z-index:0}
 .passos h2{color:#fff;margin-top:0}
 .pergunta{background:#fff;border-radius:10px;padding:14px 18px;margin:10px 0;border-left:5px solid #3026AD}
 .pergunta h3{margin:0 0 4px;font-size:19px}
@@ -66,7 +68,7 @@ footer{max-width:860px;margin:0 auto;padding:0 16px 40px;font-size:14px;color:#5
 <div><b>Pode adaptar</b>Mude o tema, as perguntas e o nível.</div>
 <div><b>Precisa citar</b>Mantenha o crédito ao Lab Escola 3D.</div>
 </div>
-<div class="passos"><h2>Como usar em 3 passos</h2><ol>
+<div class="passos"><img class="decor-canto" src="../identidade/elementos/canva-2026/canto-icone.svg" alt="" aria-hidden="true"><h2>Como usar em 3 passos</h2><ol>
 <li>Escolha um material no <a href="../catalogo/" style="color:#fff">catálogo</a>.</li>
 <li>Baixe e imprima — ou edite no próprio site, quando o material tiver o botão de editar.</li>
 <li>Use na aula. Se adaptar, mantenha o crédito ao Lab Escola 3D.</li></ol></div>

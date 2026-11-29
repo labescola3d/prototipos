@@ -15,7 +15,6 @@
   --cinza: #6B6B6B;
   --titulo: "Big Shoulders Display", sans-serif;
   --corpo: "Source Sans 3", sans-serif;
-  --onda: url("https://labescola3d.rio.br/wp-content/uploads/2024/10/template.svg");
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -52,10 +51,14 @@ p { font-size: 16px; line-height: 29.71px; }
 .menu .ativo { background: var(--roxo); color: var(--fundo); padding: 16px 20px; }
 .icone { width: 20px; height: 20px; }
 
-/* Onda decorativa sob o topo */
-.onda { position: absolute; left: 0; right: 0; height: 300px; background: var(--onda) center top / cover no-repeat; }
+/* Faixa gráfica decorativa sob o topo */
+.onda { position: absolute; left: 0; right: 0; height: 340px; overflow: hidden; pointer-events: none; z-index: 0; }
 .tela--pc .onda { top: 155px; }
-.tela--cel .onda { top: 110px; }
+.tela--cel .onda { top: 110px; height: 60px; }
+.padrao-topo { width: 100%; height: 100%; object-fit: cover; opacity: 0.02; }
+.mosaico-topo { position: absolute; top: 0; right: 0; height: 100%; width: auto; opacity: 0.18; }
+.tela--cel .mosaico-topo { opacity: 0.14; height: 100%; width: auto; }
+.tela main { position: relative; z-index: 1; }
 
 /* Botão: bloco único, sem flexbox no texto */
 .botao { display: inline-block; background: var(--roxo); color: var(--fundo); font-size: 12px; letter-spacing: 2px;

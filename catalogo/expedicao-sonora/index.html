@@ -24,7 +24,6 @@
   --cinza: #6B6B6B;
   --titulo: "Big Shoulders Display", sans-serif;
   --corpo: "Source Sans 3", sans-serif;
-  --onda: url("https://labescola3d.rio.br/wp-content/uploads/2024/10/template.svg");
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -61,10 +60,14 @@ p { font-size: 16px; line-height: 29.71px; }
 .menu .ativo { background: var(--roxo); color: var(--fundo); padding: 16px 20px; }
 .icone { width: 20px; height: 20px; }
 
-/* Onda decorativa sob o topo */
-.onda { position: absolute; left: 0; right: 0; height: 300px; background: var(--onda) center top / cover no-repeat; }
+/* Faixa gráfica decorativa sob o topo */
+.onda { position: absolute; left: 0; right: 0; height: 340px; overflow: hidden; pointer-events: none; z-index: 0; }
 .tela--pc .onda { top: 155px; }
-.tela--cel .onda { top: 110px; }
+.tela--cel .onda { top: 110px; height: 60px; }
+.padrao-topo { width: 100%; height: 100%; object-fit: cover; opacity: 0.02; }
+.mosaico-topo { position: absolute; top: 0; right: 0; height: 100%; width: auto; opacity: 0.18; }
+.tela--cel .mosaico-topo { opacity: 0.14; height: 100%; width: auto; }
+.tela main { position: relative; z-index: 1; }
 
 /* Botão: bloco único, sem flexbox no texto */
 .botao { display: inline-block; background: var(--roxo); color: var(--fundo); font-size: 12px; letter-spacing: 2px;
@@ -101,7 +104,9 @@ p { font-size: 16px; line-height: 29.71px; }
 a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, summary:focus-visible { outline: 3px solid var(--laranja-texto); outline-offset: 2px; }
 /* Página de produto — estrutura do desenho §6, igual para todos os produtos. */
 .frase { color: var(--laranja-texto); font-size: 20px; line-height: 28px; margin-top: 12px; }
-.baixar-bloco { background: var(--roxo); color: var(--fundo); }
+.baixar-bloco { position: relative; overflow: hidden; background: var(--roxo); color: var(--fundo); }
+.baixar-bloco > :not(.decor-canto) { position: relative; z-index: 1; }
+.decor-canto { position: absolute; top: 0; right: 0; width: 180px; height: 180px; opacity: 0.08; pointer-events: none; z-index: 0; }
 .baixar-bloco h2 { color: var(--fundo); }
 .baixar-bloco .meta { font-size: 14px; line-height: 22px; color: var(--roxo-claro); }
 .baixar-bloco .botao { background: var(--laranja-texto); color: var(--branco); border: 2px solid var(--branco); }
@@ -177,10 +182,10 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 <div class="alfa" style="background:#150E1F;color:#FFFFFF;font:14px/1.4 system-ui,sans-serif;padding:8px 16px;text-align:center">Protótipo em <b style="color:#E3630D">versão alfa</b> · Lab Escola 3D · <a href="../../sobre/" style="color:#FFFFFF">o que é este protótipo</a></div>
 <section class="tela tela--pc" data-document-role="page" data-label="Produto · Expedição Sonora · computador (1440)">
 <a class="pular" href="#conteudo-pc">Ir para o conteúdo</a><header class="topo"><a href="../../"><img class="logo" src="https://labescola3d.rio.br/wp-content/uploads/2023/09/cropped-cropped-02_simbolo-300x213.png" alt="Lab Escola 3D"></a><nav class="menu"><a class="ativo" href="../../catalogo/">Catálogo</a><a href="../../licenca/">Como usar</a><a href="../../contribuir/">Contribuir</a><a href="../../em-obras/">Sobre o Lab</a><a href="../../em-obras/"><img class="icone" src="../../_base/icones/lupa.svg" alt="Buscar no catálogo (em obras)"></a></nav></header>
-<div class="onda"></div>
+<div class="onda" aria-hidden="true"><img class="padrao-topo" src="../../identidade/elementos/canva-2026/padrao-icones_roxo.svg" alt=""><img class="mosaico-topo" src="../../identidade/elementos/canva-2026/mosaico-triangulos.svg" alt=""></div>
 <main id="conteudo-pc" tabindex="-1">
 <div class="heroi"><div><span class="selo">Jogo · 2026</span><h1 style="margin-top:16px">Expedição Sonora</h1><p class="frase">Uma viagem pelo Brasil de ouvido: a turma escuta uma música e descobre de que região ela vem.</p></div><img class="capa" src="../../_base/capas/expedicao-sonora.jpg" alt="Tabuleiro do jogo Expedição Sonora: mapa do Brasil em relevo 3D com as cinco regiões em cores diferentes" width="800" height="450"></div>
-<div class="baixar-bloco"><div><h2>Material para levar à sua turma</h2><p class="meta">9 arquivos STL para impressora 3D, bico 0,6 ou 0,4 mm, com créditos · ZIP · 5 MB · a versão usada em sala</p><p class="meta">Licença CC BY-NC-SA 4.0: uso não comercial em sala de aula, citando o LE3D e os autores. <a href="../../licenca/" style="color:inherit">Como usar →</a></p></div><div><a class="botao botao--grande baixar" href="peoes-tom-e-vit-pacote-c.zip"><img src="../../_base/icones/baixar.svg" alt="">Peões Tom e Vit (três peças)</a><p class="meta" style="margin-top:12px"><a class="editor" href="editor/" style="color:inherit;font-weight:700">Monte suas cartas →</a><br>Parta das 41 cartas do jogo ou escreva as suas e imprima 9 por folha A4</p></div></div>
+<div class="baixar-bloco"><img class="decor-canto" src="../../identidade/elementos/canva-2026/canto-icone.svg" alt="" aria-hidden="true"><div><h2>Material para levar à sua turma</h2><p class="meta">9 arquivos STL para impressora 3D, bico 0,6 ou 0,4 mm, com créditos · ZIP · 5 MB · a versão usada em sala</p><p class="meta">Licença CC BY-NC-SA 4.0: uso não comercial em sala de aula, citando o LE3D e os autores. <a href="../../licenca/" style="color:inherit">Como usar →</a></p></div><div><a class="botao botao--grande baixar" href="peoes-tom-e-vit-pacote-c.zip"><img src="../../_base/icones/baixar.svg" alt="">Peões Tom e Vit (três peças)</a><p class="meta" style="margin-top:12px"><a class="editor" href="editor/" style="color:inherit;font-weight:700">Monte suas cartas →</a><br>Parta das 41 cartas do jogo ou escreva as suas e imprima 9 por folha A4</p></div></div>
 
 <div class="secao"><h2>Para quem</h2><div class="fatos"><div class="fato"><b>2 a 4 pessoas</b><span>por grupo</span></div><div class="fato"><b>cerca de 10 min</b><span>por rodada</span></div><div class="fato"><b>30 músicas</b><span>6 por região</span></div><div class="fato"><b>5 regiões</b><span>do Brasil</span></div></div></div>
 <div class="secao duas"><div><h2>O que é</h2><p>Um jogo que transforma um tema abstrato em experiência: a turma vira “Exploradores dos Ritmos” e viaja pelo território brasileiro conectando identidades, instrumentos e artistas regionais. A música afina a escuta crítica e estimula a colaboração entre estudantes e famílias.</p></div><div><h2>Como se joga</h2><ol class="passos"><li>Um par ou ímpar decide quem escolhe a carta surpresa da rodada.</li><li>O monitor toca a música sorteada.</li><li>A equipe coloca o seu peão de explorador na região do mapa de onde acha que a música veio.</li><li>Quem acerta ganha a carta, com curiosidades sobre o artista. Quem acertar mais vira “Embaixador dos Ritmos”.</li></ol></div></div>
@@ -190,10 +195,10 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 
 <section class="tela tela--cel" data-document-role="page" data-label="Produto · Expedição Sonora · celular (375)">
 <a class="pular" href="#conteudo-cel">Ir para o conteúdo</a><header class="topo"><a href="../../"><img class="logo" src="https://labescola3d.rio.br/wp-content/uploads/2023/09/cropped-cropped-02_simbolo-300x213.png" alt="Lab Escola 3D"></a><details class="menu-cel"><summary><img class="icone" src="../../_base/icones/menu.svg" alt="Abrir o menu"></summary><nav><a class="ativo" href="../../catalogo/">Catálogo</a><a href="../../licenca/">Como usar</a><a href="../../contribuir/">Contribuir</a><a href="../../em-obras/">Sobre o Lab</a></nav></details></header>
-<div class="onda"></div>
+<div class="onda" aria-hidden="true"><img class="padrao-topo" src="../../identidade/elementos/canva-2026/padrao-icones_roxo.svg" alt=""><img class="mosaico-topo" src="../../identidade/elementos/canva-2026/mosaico-triangulos.svg" alt=""></div>
 <main id="conteudo-cel" tabindex="-1">
 <div class="heroi"><div><span class="selo">Jogo · 2026</span><h1 style="margin-top:16px">Expedição Sonora</h1><p class="frase">Uma viagem pelo Brasil de ouvido: a turma escuta uma música e descobre de que região ela vem.</p></div></div>
-<div class="baixar-bloco"><div><h2>Material para levar à sua turma</h2><p class="meta">9 arquivos STL para impressora 3D, bico 0,6 ou 0,4 mm, com créditos · ZIP · 5 MB · a versão usada em sala</p><p class="meta">Licença CC BY-NC-SA 4.0: uso não comercial em sala de aula, citando o LE3D e os autores. <a href="../../licenca/" style="color:inherit">Como usar →</a></p></div><div><a class="botao botao--grande baixar" href="peoes-tom-e-vit-pacote-c.zip"><img src="../../_base/icones/baixar.svg" alt="">Peões Tom e Vit (três peças)</a><p class="meta" style="margin-top:12px"><a class="editor" href="editor/" style="color:inherit;font-weight:700">Monte suas cartas →</a><br>Parta das 41 cartas do jogo ou escreva as suas e imprima 9 por folha A4</p></div></div>
+<div class="baixar-bloco"><img class="decor-canto" src="../../identidade/elementos/canva-2026/canto-icone.svg" alt="" aria-hidden="true"><div><h2>Material para levar à sua turma</h2><p class="meta">9 arquivos STL para impressora 3D, bico 0,6 ou 0,4 mm, com créditos · ZIP · 5 MB · a versão usada em sala</p><p class="meta">Licença CC BY-NC-SA 4.0: uso não comercial em sala de aula, citando o LE3D e os autores. <a href="../../licenca/" style="color:inherit">Como usar →</a></p></div><div><a class="botao botao--grande baixar" href="peoes-tom-e-vit-pacote-c.zip"><img src="../../_base/icones/baixar.svg" alt="">Peões Tom e Vit (três peças)</a><p class="meta" style="margin-top:12px"><a class="editor" href="editor/" style="color:inherit;font-weight:700">Monte suas cartas →</a><br>Parta das 41 cartas do jogo ou escreva as suas e imprima 9 por folha A4</p></div></div>
 <div class="midia-cel"><img class="capa" src="../../_base/capas/expedicao-sonora.jpg" alt="Tabuleiro do jogo Expedição Sonora: mapa do Brasil em relevo 3D com as cinco regiões em cores diferentes" width="800" height="450"></div>
 
 <div class="secao"><h2>Para quem</h2><div class="fatos"><div class="fato"><b>2 a 4 pessoas</b><span>por grupo</span></div><div class="fato"><b>cerca de 10 min</b><span>por rodada</span></div><div class="fato"><b>30 músicas</b><span>6 por região</span></div><div class="fato"><b>5 regiões</b><span>do Brasil</span></div></div></div>
