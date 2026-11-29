@@ -154,6 +154,42 @@ class TestChecar(unittest.TestCase):
         self.assertIn("outline", rodar(BOA.replace("<style>.x{}</style>", "<style>input{outline: 0;}</style>")))
         self.assertEqual(rodar(BOA.replace("<style>.x{}</style>", "<style>a:focus-visible{outline:3px solid #B34D00}</style>")), "")
 
+    def test_landmarks_main_skip_link_e_footer_fora_de_main(self):
+        from gerar_canva import render_institucional
+        from gerar_institucionais import pagina as inst_pagina
+        from gerar_manuais import render_manuais
+        from gerar_paginas import render_catalogo, render_home
+        from gerar_produtos import PRODUTOS, pagina as prod_pagina
+
+        for html_site in (render_home(), render_catalogo(), prod_pagina(PRODUTOS[0]), render_manuais()):
+            self.assertIn('<a class="pular" href="#conteudo-pc">', html_site)
+            self.assertIn('<main id="conteudo-pc" tabindex="-1">', html_site)
+            self.assertIn('<a class="pular" href="#conteudo-cel">', html_site)
+            self.assertIn('<main id="conteudo-cel" tabindex="-1">', html_site)
+            self.assertLess(html_site.index("</main>"), html_site.index("<footer"))
+
+        for html_canva in (
+            render_home(modo_site=False),
+            render_catalogo(modo_site=False),
+            prod_pagina(PRODUTOS[0], modo_site=False),
+            render_manuais(modo_site=False),
+            render_institucional("T", "<p>X</p>", "", "licenca"),
+        ):
+            self.assertNotIn('class="pular"', html_canva)
+            self.assertIn("<main", html_canva)
+
+        inst = inst_pagina("T", "<p>X</p>")
+        raiz = os.path.dirname(os.path.dirname(BASE))
+        with open(os.path.join(raiz, "sobre", "index.html"), encoding="utf-8") as f:
+            sobre = f.read()
+        for doc in (inst, sobre):
+            self.assertIn('<a class="pular" href="#conteudo">', doc)
+            self.assertIn('<main id="conteudo" tabindex="-1">', doc)
+            self.assertLess(doc.index("</main>"), doc.index("<footer"))
+
+        inst_canva = render_institucional("T", "<p>X</p>", "", "licenca")
+        self.assertLess(inst_canva.index("</main>"), inst_canva.index("<footer"))
+
     def test_card_externo_tem_credito_e_destino(self):
         self.assertIn("externo", rodar(BOA.replace(' data-autoria="Raiane"', "")))
         self.assertIn("externo", rodar(BOA.replace('href="https://ludopedia.com.br/jogo/x"', 'href="x/"')))

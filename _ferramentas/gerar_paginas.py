@@ -201,9 +201,10 @@ def _filtros(tela: str) -> str:
     return busca + caixa
 
 
-def _topo(tela, raiz, ativo):
+def _topo(tela, raiz, ativo, com_pular=True):
+    pular = f'<a class="pular" href="#conteudo-{tela}">Ir para o conteúdo</a>' if com_pular else ""
     nav = menu(raiz, ativo, cel=(tela != "pc"))
-    return (f'<header class="topo"><a href="{raiz or "./"}"><img class="logo" src="{LOGO}" alt="Lab Escola 3D"></a>{nav}</header>'
+    return (f'{pular}<header class="topo"><a href="{raiz or "./"}"><img class="logo" src="{LOGO}" alt="Lab Escola 3D"></a>{nav}</header>'
             '<div class="onda"></div>')
 
 
@@ -244,7 +245,8 @@ def render_catalogo(raiz_rel: str = "../", prefixo_card: str = "", catalogo_href
     for tela, rot in (("pc", "computador (1440)"), ("cel", "celular (375)")):
         telas.append(
             f'<section class="tela tela--{tela}" data-document-role="page" data-label="Catálogo · {rot}">'
-            + _topo(tela, raiz_rel, "Catálogo")
+            + _topo(tela, raiz_rel, "Catálogo", com_pular=modo_site)
+            + f'<main id="conteudo-{tela}" tabindex="-1">'
             + '<div class="faixa"><span class="selo">Catálogo aberto</span><h1 style="margin-top:16px">Materiais para usar na sua aula</h1>'
               '<p>Jogos, oficinas, peças 3D e manuais criados pelo Lab Escola 3D com escolas públicas do Rio. Tudo gratuito, para baixar e adaptar.</p></div>'
             + _numeros(cards, catalogo_href)
@@ -254,6 +256,7 @@ def render_catalogo(raiz_rel: str = "../", prefixo_card: str = "", catalogo_href
             + '<div class="vazio" hidden><p>Nenhum material com esses filtros.</p>'
               '<button type="button" class="botao botao--claro limpar">Limpar filtros</button></div>'
             + '<div class="cards">' + "".join(card(c, prefixo=prefixo_card, raiz=raiz_rel) for c in cards) + "</div></div>"
+            + "</main>"
             + _rodape(raiz_rel) + "</section>")
     return _doc("Catálogo · Lab Escola 3D (protótipo)", raiz_rel, telas, FILTRO_JS if com_script else "",
                 modo_site=modo_site, com_faixa=com_faixa)
@@ -272,7 +275,8 @@ def render_home(raiz_rel: str = "", prefixo_catalogo: str = "catalogo/",
     for tela, rot in (("pc", "computador (1440)"), ("cel", "celular (375)")):
         telas.append(
             f'<section class="tela tela--{tela}" data-document-role="page" data-label="Home · {rot}">'
-            + _topo(tela, raiz_rel, "")
+            + _topo(tela, raiz_rel, "", com_pular=modo_site)
+            + f'<main id="conteudo-{tela}" tabindex="-1">'
             + '<div class="faixa"><span class="selo">Lab Escola 3D · extensão da UFRJ</span>'
               '<h1 style="margin-top:16px">Materiais para usar na sua aula</h1>'
               '<p>Jogos, formações e manuais criados com professoras e professores da rede pública do Rio. Gratuitos, para baixar, imprimir e adaptar à sua turma.</p>'
@@ -287,6 +291,7 @@ def render_home(raiz_rel: str = "", prefixo_catalogo: str = "catalogo/",
               '<div class="passo"><b>1 · Visita</b><p>Vamos à escola, ouvimos os professores e conhecemos o colaboratório.</p></div>'
               '<div class="passo"><b>2 · Produto</b><p>Criamos juntos jogos, oficinas e roteiros, testados com as turmas.</p></div>'
               '<div class="passo"><b>3 · Material aberto</b><p>Publicamos tudo aqui, para qualquer professora baixar e adaptar.</p></div></div></div>'
+            + "</main>"
             + _rodape(raiz_rel) + "</section>")
     return _doc("Lab Escola 3D (protótipo)", raiz_rel, telas, modo_site=modo_site, com_faixa=com_faixa)
 

@@ -73,7 +73,7 @@ def render_institucional(titulo: str, corpo: str, ativo: str, pasta: str) -> str
         telas.append(
             f'<section class="tela tela--{cls}" data-document-role="page" data-label="{E(titulo)} · {rot}">\n'
             f'{cabecalho_simples("../../", ativo)}\n'
-            f'<main>\n{corpo_aj}\n{rodape_aj}\n</main>\n</section>'
+            f'<main>\n{corpo_aj}\n</main>\n{rodape_aj}\n</section>'
         )
     return (
         '<!doctype html>\n<html lang="pt-BR">\n<head>\n<meta charset="utf-8">\n'

@@ -484,10 +484,11 @@ def _midia(p, raiz="../../") -> str:
     return f'<div class="reservada">Imagem em preparação · {E(p["reservada"])}</div>'
 
 
-def _tela(p, tela, prefixo_local="", raiz="../../"):
+def _tela(p, tela, prefixo_local="", raiz="../../", com_pular=True):
     pc = tela == "pc"
     rotulo = "computador (1440)" if pc else "celular (375)"
     nav = menu(raiz, "Catálogo", cel=not pc)
+    pular = f'<a class="pular" href="#conteudo-{tela}">Ir para o conteúdo</a>' if com_pular else ""
     fatos = "".join(f'<div class="fato"><b>{E(b)}</b><span>{E(s)}</span></div>' for b, s in p["fatos"])
     cabecalho_heroi = (
         f'<div><span class="selo">{E(p["selo"])}</span>'
@@ -498,8 +499,9 @@ def _tela(p, tela, prefixo_local="", raiz="../../"):
             else _baixar(p, tela, prefixo_local=prefixo_local, raiz=raiz))
     partes = [
         f'<section class="tela tela--{tela}" data-document-role="page" data-label="Produto · {E(p["titulo"])} · {rotulo}">',
-        f'<header class="topo"><a href="{raiz}"><img class="logo" src="{LOGO}" alt="Lab Escola 3D"></a>{nav}</header>',
+        f'{pular}<header class="topo"><a href="{raiz}"><img class="logo" src="{LOGO}" alt="Lab Escola 3D"></a>{nav}</header>',
         '<div class="onda"></div>',
+        f'<main id="conteudo-{tela}" tabindex="-1">',
         *(
             [f'<div class="heroi">{cabecalho_heroi}{midia}</div>', acao]
             if pc
@@ -524,7 +526,7 @@ def _tela(p, tela, prefixo_local="", raiz="../../"):
                   f'<div><h2>Créditos</h2><p class="creditos">{E(p["creditos"])}</p></div></div>')
     redes = "".join(f'<img src="{raiz}_base/icones/{r}.svg" alt="{n}">' for r, n in
                     [("instagram", "Instagram"), ("facebook", "Facebook"), ("youtube", "YouTube"), ("linkedin", "LinkedIn")])
-    partes.append(f'<footer class="rodape"><span>Lab Escola 3D · projeto de extensão da UFRJ · <a href="{raiz}sobre/" style="color:inherit">sobre este protótipo</a> · <a href="{raiz}contribuir/" style="color:inherit">contato</a></span>'
+    partes.append(f'</main><footer class="rodape"><span>Lab Escola 3D · projeto de extensão da UFRJ · <a href="{raiz}sobre/" style="color:inherit">sobre este protótipo</a> · <a href="{raiz}contribuir/" style="color:inherit">contato</a></span>'
                   f'<div class="redes">{redes}</div></footer></section>')
     return "\n".join(partes)
 
@@ -535,8 +537,8 @@ def pagina(p, modo_site=True, com_faixa=True, prefixo_local="", raiz="../../") -
             f'<meta name="viewport" content="width=device-width, initial-scale=1">\n<meta name="robots" content="noindex">\n'
             f'<title>{E(p["titulo"])} · Catálogo LE3D (protótipo)</title>\n'
             f'{estilo("site.css", "produto.css", modo_site=modo_site)}\n'
-            f'</head>\n<body>\n{faixa}{_tela(p, "pc", prefixo_local=prefixo_local, raiz=raiz)}\n\n'
-            f'{_tela(p, "cel", prefixo_local=prefixo_local, raiz=raiz)}\n</body>\n</html>\n')
+            f'</head>\n<body>\n{faixa}{_tela(p, "pc", prefixo_local=prefixo_local, raiz=raiz, com_pular=modo_site)}\n\n'
+            f'{_tela(p, "cel", prefixo_local=prefixo_local, raiz=raiz, com_pular=modo_site)}\n</body>\n</html>\n')
 
 
 def redirecionar(destino: str) -> str:
