@@ -9,15 +9,18 @@
 <style>
 body{margin:0;background:#F2F2F2;color:#150E1F;font:17px/1.55 'Source Sans 3',system-ui,sans-serif}
 main{max-width:860px;margin:0 auto;padding:28px 16px 32px}
-h1,h2{font-family:'Big Shoulders Display',sans-serif;font-weight:700;color:#3026AD;line-height:1.1}
-h1{font-size:44px;margin:8px 0 12px}h2{font-size:28px;margin:32px 0 10px}
+h1,h2,h3{font-family:'Big Shoulders Display',sans-serif;font-weight:700;color:#3026AD;line-height:1.1}
+h1{font-size:44px;margin:8px 0 12px}h2{font-size:28px;margin:32px 0 10px}h3{font-size:24px;margin:24px 0 8px}
 a{color:#3026AD}
 .crumb{font-size:14px;color:#555}
 .selo{display:inline-block;font-size:11px;letter-spacing:1px;text-transform:uppercase;padding:4px 8px;border:1px solid #3026AD;color:#3026AD;border-radius:4px;background:transparent}
 .lead{font-size:19px}
 .tres{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
-.tres>div,.cartao{background:#fff;border-radius:10px;padding:16px 18px}
+.tres>div,.cartao,.membro{background:#fff;border-radius:10px;padding:16px 18px}
 .tres b{display:block;font-family:'Big Shoulders Display',sans-serif;font-size:22px;color:#3026AD}
+.equipe{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:8px 0 16px}
+.membro b{display:block;font-size:16px;color:#150E1F;margin-bottom:4px}
+.membro span{display:block;font-size:14px;color:#555;line-height:1.45}
 .passos{position:relative;overflow:hidden;background:#3026AD;color:#fff;border-radius:10px;padding:18px 22px}
 .passos>:not(.decor-canto){position:relative;z-index:1}
 .decor-canto{position:absolute;top:0;right:0;width:150px;height:150px;opacity:.08;pointer-events:none;z-index:0}
@@ -56,14 +59,14 @@ body { background: #d9d9d9; }
 .tela { background: #F2F2F2; margin: 40px auto; position: relative; overflow: hidden; }
 .tela--pc { width: 1440px; }
 .tela--cel { width: 375px; }
-.tela--cel .tres, .tela--cel .dois { grid-template-columns: 1fr; }
+.tela--cel .tres, .tela--cel .dois, .tela--cel .equipe { grid-template-columns: 1fr; }
 .tela--cel h1 { font-size: 36px; }
 .tela--cel .m { width: 155px; }
 </style>
 </head>
 <body>
 <section class="tela tela--pc" data-document-role="page" data-label="Licença e como usar · computador (1440)">
-<header class="cab" style="background:#F2F2F2;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;padding:12px 20px;font:14px/1.3 'Source Sans 3',system-ui,sans-serif;border-bottom:1px solid #3026AD"><a href="../../"><img src="https://labescola3d.rio.br/wp-content/uploads/2023/09/cropped-cropped-02_simbolo-300x213.png" alt="Lab Escola 3D — início" style="height:44px;width:auto;display:block"></a><nav style="display:flex;flex-wrap:wrap;gap:4px;align-items:center"><a href="../../catalogo/" style="color:#3026AD;background:transparent;text-decoration:none;font-weight:700;padding:8px 12px;border-radius:0">Catálogo</a><a href="../../licenca/" style="color:#F2F2F2;background:#3026AD;text-decoration:none;font-weight:700;padding:8px 12px;border-radius:0">Como usar</a><a href="../../contribuir/" style="color:#3026AD;background:transparent;text-decoration:none;font-weight:700;padding:8px 12px;border-radius:0">Contribuir</a><a href="../../em-obras/" style="color:#3026AD;background:transparent;text-decoration:none;font-weight:700;padding:8px 12px;border-radius:0">Sobre o Lab</a><a class="lupa" href="../../catalogo/?buscar=1" style="display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding:8px"><img src="https://labescola3d.github.io/prototipos/_base/icones/lupa.svg" alt="Buscar no catálogo" style="width:20px;height:20px;display:block"></a></nav></header>
+<header class="cab" style="background:#F2F2F2;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;padding:12px 20px;font:14px/1.3 'Source Sans 3',system-ui,sans-serif;border-bottom:1px solid #3026AD"><a href="../../"><img src="https://labescola3d.rio.br/wp-content/uploads/2023/09/cropped-cropped-02_simbolo-300x213.png" alt="Lab Escola 3D — início" style="height:44px;width:auto;display:block"></a><nav style="display:flex;flex-wrap:wrap;gap:4px;align-items:center"><a href="../../catalogo/" style="color:#3026AD;background:transparent;text-decoration:none;font-weight:700;padding:8px 12px;border-radius:0">Catálogo</a><a href="../../licenca/" style="color:#F2F2F2;background:#3026AD;text-decoration:none;font-weight:700;padding:8px 12px;border-radius:0">Como usar</a><a href="../../contribuir/" style="color:#3026AD;background:transparent;text-decoration:none;font-weight:700;padding:8px 12px;border-radius:0">Contribuir</a><a href="../../sobre-o-lab/" style="color:#3026AD;background:transparent;text-decoration:none;font-weight:700;padding:8px 12px;border-radius:0">Sobre o Lab</a><a class="lupa" href="../../catalogo/?buscar=1" style="display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding:8px"><img src="https://labescola3d.github.io/prototipos/_base/icones/lupa.svg" alt="Buscar no catálogo" style="width:20px;height:20px;display:block"></a></nav></header>
 <main>
 <p class="crumb"><a href="../../">Início</a> › Licença e como usar</p>
 <span class="selo">Gratuito</span>
@@ -106,7 +109,7 @@ body { background: #d9d9d9; }
 </section>
 
 <section class="tela tela--cel" data-document-role="page" data-label="Licença e como usar · celular (375)">
-<header class="cab" style="background:#F2F2F2;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;padding:12px 20px;font:14px/1.3 'Source Sans 3',system-ui,sans-serif;border-bottom:1px solid #3026AD"><a href="../../"><img src="https://labescola3d.rio.br/wp-content/uploads/2023/09/cropped-cropped-02_simbolo-300x213.png" alt="Lab Escola 3D — início" style="height:44px;width:auto;display:block"></a><nav style="display:flex;flex-wrap:wrap;gap:4px;align-items:center"><a href="../../catalogo/" style="color:#3026AD;background:transparent;text-decoration:none;font-weight:700;padding:8px 12px;border-radius:0">Catálogo</a><a href="../../licenca/" style="color:#F2F2F2;background:#3026AD;text-decoration:none;font-weight:700;padding:8px 12px;border-radius:0">Como usar</a><a href="../../contribuir/" style="color:#3026AD;background:transparent;text-decoration:none;font-weight:700;padding:8px 12px;border-radius:0">Contribuir</a><a href="../../em-obras/" style="color:#3026AD;background:transparent;text-decoration:none;font-weight:700;padding:8px 12px;border-radius:0">Sobre o Lab</a><a class="lupa" href="../../catalogo/?buscar=1" style="display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding:8px"><img src="https://labescola3d.github.io/prototipos/_base/icones/lupa.svg" alt="Buscar no catálogo" style="width:20px;height:20px;display:block"></a></nav></header>
+<header class="cab" style="background:#F2F2F2;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;padding:12px 20px;font:14px/1.3 'Source Sans 3',system-ui,sans-serif;border-bottom:1px solid #3026AD"><a href="../../"><img src="https://labescola3d.rio.br/wp-content/uploads/2023/09/cropped-cropped-02_simbolo-300x213.png" alt="Lab Escola 3D — início" style="height:44px;width:auto;display:block"></a><nav style="display:flex;flex-wrap:wrap;gap:4px;align-items:center"><a href="../../catalogo/" style="color:#3026AD;background:transparent;text-decoration:none;font-weight:700;padding:8px 12px;border-radius:0">Catálogo</a><a href="../../licenca/" style="color:#F2F2F2;background:#3026AD;text-decoration:none;font-weight:700;padding:8px 12px;border-radius:0">Como usar</a><a href="../../contribuir/" style="color:#3026AD;background:transparent;text-decoration:none;font-weight:700;padding:8px 12px;border-radius:0">Contribuir</a><a href="../../sobre-o-lab/" style="color:#3026AD;background:transparent;text-decoration:none;font-weight:700;padding:8px 12px;border-radius:0">Sobre o Lab</a><a class="lupa" href="../../catalogo/?buscar=1" style="display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding:8px"><img src="https://labescola3d.github.io/prototipos/_base/icones/lupa.svg" alt="Buscar no catálogo" style="width:20px;height:20px;display:block"></a></nav></header>
 <main>
 <p class="crumb"><a href="../../">Início</a> › Licença e como usar</p>
 <span class="selo">Gratuito</span>

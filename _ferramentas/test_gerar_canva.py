@@ -15,6 +15,7 @@ ESPERADAS = [
     "manuais",
     "licenca",
     "contribuir",
+    "sobre-o-lab",
     "em-obras",
 ]
 
@@ -94,6 +95,10 @@ class TestGerarCanva(unittest.TestCase):
         obras = ler(os.path.join("canva", "em-obras", "index.html"))
         self.assertIn('src="https://labescola3d.github.io/prototipos/em-obras/tom.jpg"', obras)
         self.assertIn('src="https://labescola3d.github.io/prototipos/em-obras/vit.jpg"', obras)
+
+        sobre_lab = ler(os.path.join("canva", "sobre-o-lab", "index.html"))
+        self.assertIn("Sala G209", sobre_lab)
+        self.assertIn("Gestão", sobre_lab)
 
     def test_indice_canva_lista_as_7_telas(self):
         indice = ler(os.path.join("canva", "index.html"))

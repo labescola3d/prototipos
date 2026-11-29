@@ -1,27 +1,34 @@
-"""Gera as telas institucionais: licenca/ e contribuir/ (mesmo visual da página Sobre).
+"""Gera as telas institucionais: licenca/, contribuir/, sobre-o-lab/ e em-obras/.
 
 Uso: py -X utf8 _ferramentas/gerar_institucionais.py
 Protótipo vindo da Meta AI (18/11/2026), com acabamento do Claude.
 """
+import html
 import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from gerar_produtos import cabecalho_simples  # noqa: E402
 
-EMAIL_LAB = "labescola3d@gmail.com"  # canal de envio (decisão do Lab, 18/11); [a confirmar se é o oficial]
+E = html.escape
+EMAIL_LAB = "labescola3d@gmail.com"  # canal de envio (decisão do Lab, 18/11)
+ENDERECO_LAB = ("Av. Athos da Silveira Ramos, Centro de Tecnologia, Bloco G, Sala G209, "
+                "Segundo Andar – Cidade Universitária · CEP: 21941-909")
 
 CSS = """body{margin:0;background:#F2F2F2;color:#150E1F;font:17px/1.55 'Source Sans 3',system-ui,sans-serif}
 main{max-width:860px;margin:0 auto;padding:28px 16px 32px}
-h1,h2{font-family:'Big Shoulders Display',sans-serif;font-weight:700;color:#3026AD;line-height:1.1}
-h1{font-size:44px;margin:8px 0 12px}h2{font-size:28px;margin:32px 0 10px}
+h1,h2,h3{font-family:'Big Shoulders Display',sans-serif;font-weight:700;color:#3026AD;line-height:1.1}
+h1{font-size:44px;margin:8px 0 12px}h2{font-size:28px;margin:32px 0 10px}h3{font-size:24px;margin:24px 0 8px}
 a{color:#3026AD}
 .crumb{font-size:14px;color:#555}
 .selo{display:inline-block;font-size:11px;letter-spacing:1px;text-transform:uppercase;padding:4px 8px;border:1px solid #3026AD;color:#3026AD;border-radius:4px;background:transparent}
 .lead{font-size:19px}
 .tres{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
-.tres>div,.cartao{background:#fff;border-radius:10px;padding:16px 18px}
+.tres>div,.cartao,.membro{background:#fff;border-radius:10px;padding:16px 18px}
 .tres b{display:block;font-family:'Big Shoulders Display',sans-serif;font-size:22px;color:#3026AD}
+.equipe{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:8px 0 16px}
+.membro b{display:block;font-size:16px;color:#150E1F;margin-bottom:4px}
+.membro span{display:block;font-size:14px;color:#555;line-height:1.45}
 .passos{position:relative;overflow:hidden;background:#3026AD;color:#fff;border-radius:10px;padding:18px 22px}
 .passos>:not(.decor-canto){position:relative;z-index:1}
 .decor-canto{position:absolute;top:0;right:0;width:150px;height:150px;opacity:.08;pointer-events:none;z-index:0}
@@ -44,7 +51,7 @@ footer{max-width:860px;margin:0 auto;padding:0 16px 40px;font-size:14px;color:#5
 :focus-visible{outline:3px solid #B34D00;outline-offset:2px}
 .passos a:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .crumb a,footer a{display:inline-block;padding:4px 0;min-height:24px}
-@media(max-width:700px){.tres,.dois{grid-template-columns:1fr}h1{font-size:36px}}
+@media(max-width:700px){.tres,.dois,.equipe{grid-template-columns:1fr}h1{font-size:36px}}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 """
 
@@ -170,10 +177,75 @@ CSS_OBRAS = """.obras{text-align:center}
 """
 
 
+EQUIPE_LAB = [
+    ("Gestão", [
+        ("Carla Cipolla", "Coordenação geral do Lab Escola 3D e professora do Programa de Engenharia de Produção da COPPE/UFRJ."),
+        ("Raiane Pacheco", "Coordenadora executiva do Lab Escola 3D. Coordena a produção de jogos e as oficinas com professores. Licenciada em Física."),
+        ("Ivan Silveira", "Coordenador executivo do Lab Escola 3D. Engenheiro de Materiais e mestrando do Programa de Engenharia de Produção da COPPE/UFRJ em Gestão e Inovação."),
+        ("Nicolle Shayre", "Coordenadora da área de Comunicação do Lab Escola 3D. Bacharela em Ciência da Computação."),
+        ("Gabriel Alexandro Pereira", "Gestor de Pessoas e Eventos. Bacharel em Administração."),
+        ("Levi Macêdo Moreira", "Gestor de Pessoas e Eventos. Bacharel em Ciências Sociais."),
+        ("Lucas Rizzo Portugal", "Gestor de Pessoas e Eventos. Bacharel em Biblioteconomia."),
+    ]),
+    ("Educacional", [
+        ("Carlos Gonçalves", "Produtor Educacional em Formação de professores e Design de jogos. Mestrando do Programa de Engenharia de Produção da COPPE/UFRJ em Gestão e Inovação."),
+        ("Ana Helena Tavares", "Articuladora Educacional de Experiências. Licenciada em Física."),
+        ("Karolinne Pinhero Villela", "Articuladora Educacional de Experiências. Bacharela em Design de Interiores."),
+        ("Gustavo Machado", "Desenvolvedor Educacional com foco em conteúdos de eletrônica. Bacharel em Ciência Matemática e da Terra."),
+        ("Eduardo Cóser", "Analista de Design de Produtos. Bacharel em Design Industrial."),
+        ("Catarina Reis", "Analista de Design de Produtos. Bacharela em Design Industrial – Projeto de Produto."),
+        ("Miguel Cosme", "Analista de Design de Produtos. Bacharel em Design Industrial – Projeto de Produto."),
+        ("Franklin Rodrigo da Silva", "Analista de Design de Produtos. Bacharel em Pintura."),
+        ("Maria Beatriz Sodré", "Analista de Design de Produtos. Bacharela em Design Industrial – Projeto de Produto."),
+        ("Maria Eduarda Bernardo", "Articuladora Educacional de Experiências. Bacharela em Fonoaudiologia."),
+        ("Sara Viviane Ribeiro", "Analista de Design de Produtos. Bacharela em Serviço Social."),
+        ("Taiane Lopes Ferreira", "Desenvolvedora Educacional com foco em conteúdos de eletrônica. Bacharela em Ciência da Computação."),
+        ("Vinicius França Souza", "Analista de Design de Produtos. Bacharel em Design Industrial – Projeto de Produto (Escola de Belas Artes)."),
+        ("Yasmim Teles Rodrigues", "Analista de Design de Produtos. Bacharela em Comunicação Visual Design."),
+    ]),
+    ("Comunicação", [
+        ("Gleyciane Alves Macedo", "Desenvolvedora de Artefatos de Mídia, com foco em desenvolvimento Web. Bacharela em Ciência da Computação."),
+        ("Lucas Roger", "Designer do site. Bacharel em Design Industrial – Projeto de Produto."),
+    ]),
+]
+
+
+def _bloco_equipe() -> str:
+    grupos = []
+    for area, membros in EQUIPE_LAB:
+        cards = "".join(f'<div class="membro"><b>{E(nome)}</b><span>{E(desc)}</span></div>' for nome, desc in membros)
+        grupos.append(f'<h3>{E(area)}</h3>\n<div class="equipe">\n{cards}\n</div>')
+    return "\n".join(grupos)
+
+
+SOBRE_O_LAB = f"""<p class="crumb"><a href="../">Início</a> › Sobre o Lab</p>
+<span class="selo">Extensão · UFRJ</span>
+<h1>Sobre o Lab Escola 3D</h1>
+<p class="lead">Um projeto de extensão da UFRJ que leva a cultura maker, o design e as tecnologias digitais para a escola pública.</p>
+<h2>Como trabalhamos</h2>
+<p>Trabalhamos junto com professoras e professores da rede pública, a partir das necessidades reais da sala de aula, e devolvemos tudo o que criamos como material aberto e gratuito.</p>
+<div class="tres">
+<div><b>1 · Visita</b>Vamos à escola, ouvimos os professores e conhecemos o colaboratório.</div>
+<div><b>2 · Produto</b>Criamos juntos jogos, oficinas e roteiros, testados com as turmas.</div>
+<div><b>3 · Material aberto</b>Publicamos tudo aqui, para qualquer professora baixar e adaptar.</div>
+</div>
+<h2>Onde estamos</h2>
+<div class="cartao">
+<p style="margin-top:0"><b>Universidade Federal do Rio de Janeiro (UFRJ)</b></p>
+<p>{E(ENDERECO_LAB)}</p>
+<p style="margin-bottom:0">Contato oficial: <a href="mailto:{EMAIL_LAB}"><b>{EMAIL_LAB}</b></a> · <a href="../contribuir/">Como contribuir ou pedir visita →</a></p>
+</div>
+<h2>Equipe</h2>
+<p>Nossos membros atuam integrados nas frentes de Gestão, Educacional e Comunicação:</p>
+{_bloco_equipe()}
+<a class="botao" href="../catalogo/">Ver o catálogo</a><a class="botao contorno" href="../contribuir/">Como contribuir</a>"""
+
+
 def gerar(raiz):
     saidas = []
     for pasta, titulo, corpo, ativo in (("licenca", "Licença e como usar", LICENCA, "Como usar"),
                                         ("contribuir", "Como contribuir", CONTRIBUIR, "Contribuir"),
+                                        ("sobre-o-lab", "Sobre o Lab", SOBRE_O_LAB, "Sobre o Lab"),
                                         ("em-obras", "Em obras", EM_OBRAS, "")):
         os.makedirs(os.path.join(raiz, pasta), exist_ok=True)
         arq = os.path.join(raiz, pasta, "index.html")

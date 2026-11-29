@@ -345,7 +345,7 @@ FONTES = ('<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family
           '&family=Source+Sans+3:wght@400;500;700&display=swap">')
 
 
-ITENS_MENU = [("Catálogo", "catalogo/"), ("Como usar", "licenca/"), ("Contribuir", "contribuir/"), ("Sobre o Lab", "em-obras/")]
+ITENS_MENU = [("Catálogo", "catalogo/"), ("Como usar", "licenca/"), ("Contribuir", "contribuir/"), ("Sobre o Lab", "sobre-o-lab/")]
 
 
 def menu(raiz, ativo="", cel=False):

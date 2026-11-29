@@ -75,7 +75,7 @@ class TestGerarIdentidade(unittest.TestCase):
     def test_pagina_identidade_tem_estrutura_manual_e_galeria_preservada(self):
         html = ler(os.path.join("identidade", "index.html"))
         self.assertIn('class="alfa"', html)
-        for href in ("../catalogo/", "../licenca/", "../contribuir/", "../em-obras/", "../canva/manual-da-marca/"):
+        for href in ("../catalogo/", "../licenca/", "../contribuir/", "../sobre-o-lab/", "../canva/manual-da-marca/"):
             self.assertIn(f'href="{href}"', html, href)
 
         for trecho in (
