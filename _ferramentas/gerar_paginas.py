@@ -39,7 +39,7 @@ a.numero:hover span, a.numero:focus-visible span { text-decoration: underline; }
 .filtros button { font-family: var(--corpo); font-size: 13px; padding: 8px 14px; border-radius: 18px;
                   background: var(--fundo); color: var(--roxo); border: 1px solid var(--roxo); cursor: pointer; }
 .filtros button[aria-pressed="true"] { background: var(--roxo); color: var(--fundo); }
-.filtrar summary, .filtrar-mais summary { cursor: pointer; font-weight: 700; color: var(--roxo); display: inline-flex; align-items: center; min-height: 44px; padding: 6px 0; }
+.filtrar summary, .filtrar-mais summary { cursor: pointer; font-weight: 700; color: var(--roxo); min-height: 44px; padding: 11px 0; line-height: 22px; }
 .filtrar-mais summary { font-size: 14px; }
 .barra-catalogo { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 16px 24px; }
 .barra-catalogo .busca { margin-bottom: 0; flex: 1 1 320px; }

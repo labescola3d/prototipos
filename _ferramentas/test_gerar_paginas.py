@@ -116,6 +116,11 @@ class TestCatalogo(unittest.TestCase):
         canva_pc = render_catalogo(modo_site=False).split('<section class="tela tela--cel"')[0]
         self.assertIn('<details class="filtrar-mais" open>', canva_pc)
 
+        regra_summary = re.search(r"\.filtrar summary,\s*\.filtrar-mais summary\s*\{([^}]+)\}", self.pc)
+        self.assertIsNotNone(regra_summary)
+        self.assertIn("min-height: 44px", regra_summary.group(1))
+        self.assertNotIn("inline-flex", regra_summary.group(1))
+
 
 class TestHome(unittest.TestCase):
     @classmethod
