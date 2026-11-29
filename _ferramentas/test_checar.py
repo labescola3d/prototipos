@@ -333,6 +333,73 @@ class TestChecar(unittest.TestCase):
         self.assertLessEqual(float(m_canto_prod.group(1)), 0.09)
         self.assertLessEqual(float(m_canto_inst.group(1)), 0.09)
 
+    def test_lupa_leva_a_busca_no_desktop_mobile_e_institucionais(self):
+        import re
+        from gerar_institucionais import LICENCA, pagina as inst_pagina
+        from gerar_manuais import render_manuais
+        from gerar_paginas import FILTRO_JS, render_catalogo, render_home
+        from gerar_produtos import PRODUTOS, pagina as prod_pagina
+
+        with open(BASE, encoding="utf-8") as f:
+            site = f.read()
+        self.assertRegex(site, r"\.menu\s+\.lupa\s*\{[^}]*min-width:\s*44px;\s*min-height:\s*44px")
+
+        for nome, html_doc, prefixo in (
+            ("home", render_home(), ""),
+            ("catalogo", render_catalogo(), "../"),
+            ("produto", prod_pagina(PRODUTOS[0]), "../../"),
+            ("manuais", render_manuais(), "../"),
+        ):
+            self.assertNotIn("Buscar no catálogo (em obras)", html_doc, nome)
+            pc, cel = html_doc.split('<section class="tela tela--cel"', 1)
+            self.assertIn(f'<a class="lupa" href="{prefixo}catalogo/?buscar=1#busca-pc">', pc, nome)
+            self.assertIn(f'<a class="lupa" href="{prefixo}catalogo/?buscar=1#busca-cel">', cel, nome)
+            self.assertIn("lupa.svg", cel, nome)
+
+        raiz = os.path.dirname(os.path.dirname(BASE))
+        with open(os.path.join(raiz, "sobre", "index.html"), encoding="utf-8") as f:
+            sobre = f.read()
+        for nome, doc in (("licenca", inst_pagina("Licença", LICENCA)), ("sobre", sobre)):
+            self.assertRegex(doc, r'<a[^>]*class="lupa"[^>]*href="\.\./catalogo/\?buscar=1"', nome)
+            self.assertIn("lupa.svg", doc, nome)
+
+        cat = render_catalogo()
+        cat_pc, cat_cel = cat.split('<section class="tela tela--cel"', 1)
+        self.assertIn('id="busca-pc"', cat_pc)
+        self.assertIn('id="busca-cel"', cat_cel)
+        self.assertIn("params.get('buscar') === '1'", FILTRO_JS)
+
+    def test_rodape_tem_links_oficiais_das_redes_com_alvo_44px(self):
+        import re
+        from gerar_manuais import render_manuais
+        from gerar_paginas import render_catalogo, render_home
+        from gerar_produtos import PRODUTOS, pagina as prod_pagina
+
+        with open(BASE, encoding="utf-8") as f:
+            site = f.read()
+        self.assertRegex(site, r"\.redes\s+a\s*\{[^}]*min-width:\s*44px;\s*min-height:\s*44px")
+
+        urls = (
+            ("instagram.svg", "https://www.instagram.com/labescola3d/"),
+            ("facebook.svg", "https://www.facebook.com/labescola3d?locale=pt_BR"),
+            ("youtube.svg", "https://www.youtube.com/@labescola3d"),
+            ("linkedin.svg", "https://www.linkedin.com/company/labescola3d/posts/?feedView=all"),
+        )
+        for nome, html_doc in (
+            ("home", render_home()),
+            ("catalogo", render_catalogo()),
+            ("produto", prod_pagina(PRODUTOS[0])),
+            ("manuais", render_manuais()),
+        ):
+            blocos_redes = re.findall(r'<div class="redes">(.*?)</div>', html_doc)
+            self.assertEqual(len(blocos_redes), 2, nome)
+            for bloco in blocos_redes:
+                anchors = re.findall(r'<a href="([^"]+)" target="_blank" rel="noopener noreferrer"><img [^>]+></a>', bloco)
+                self.assertEqual(len(anchors), 4, nome)
+                for icone, url in urls:
+                    self.assertIn(url, anchors, (nome, icone))
+                    self.assertIn(f'<a href="{url}" target="_blank" rel="noopener noreferrer"><img src=', bloco, (nome, icone))
+
 
 if __name__ == "__main__":
     unittest.main()

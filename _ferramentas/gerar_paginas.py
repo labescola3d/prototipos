@@ -11,7 +11,7 @@ import unicodedata
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from catalogo import A_CONFIRMAR, COMPLEXIDADES, DISCIPLINAS, ETAPAS, TEMPOS, TIPOS, carregar  # noqa: E402
-from gerar_produtos import LOGO, estilo, faixa_alfa, menu, onda_hero  # noqa: E402
+from gerar_produtos import LOGO, estilo, faixa_alfa, menu, onda_hero, rodape  # noqa: E402
 
 E = html.escape
 DESTAQUES = ["investigadoras-do-conhecimento", "expedicao-sonora", "oficina-de-gamificacao", "antropolojogo"]
@@ -39,7 +39,11 @@ a.numero:hover span, a.numero:focus-visible span { text-decoration: underline; }
 .filtros button { font-family: var(--corpo); font-size: 13px; padding: 8px 14px; border-radius: 18px;
                   background: var(--fundo); color: var(--roxo); border: 1px solid var(--roxo); cursor: pointer; }
 .filtros button[aria-pressed="true"] { background: var(--roxo); color: var(--fundo); }
-.filtrar summary { cursor: pointer; font-weight: 700; color: var(--roxo); padding: 6px 0 12px; }
+.filtrar summary, .filtrar-mais summary { cursor: pointer; font-weight: 700; color: var(--roxo); min-height: 44px; padding: 11px 0; line-height: 22px; }
+.filtrar-mais summary { font-size: 14px; }
+.barra-catalogo { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 16px 24px; }
+.barra-catalogo .busca { margin-bottom: 0; flex: 1 1 320px; }
+.filtros-extra { display: flex; flex-direction: column; gap: 12px; margin-top: 8px; padding-top: 12px; border-top: 1px solid var(--roxo-claro); }
 .vazio p { margin-bottom: 14px; }
 .contagem { font-size: 14px; color: var(--cinza); margin: 0 0 16px; }
 .cards { display: grid; }
@@ -57,6 +61,7 @@ a.numero:hover span, a.numero:focus-visible span { text-decoration: underline; }
 .tela--pc .numeros { grid-template-columns: repeat(4, 1fr); gap: 24px; padding: 0 160px; }
 .tela--pc .numero b { font-size: 48px; line-height: 48px; }
 .tela--pc .bloco { padding: 64px 160px 0; }
+.tela--pc .bloco-catalogo { padding-top: 36px; }
 .tela--pc .bloco h2 { margin-bottom: 24px; }
 .tela--pc .filtros { margin-bottom: 32px; }
 .tela--pc .cards { grid-template-columns: repeat(3, 1fr); gap: 28px; }
@@ -107,10 +112,14 @@ FILTRO_JS = r"""<script>
       aplicar();
     });
     if (busca) busca.addEventListener('input', aplicar);
-    var tipo = new URLSearchParams(location.search).get('tipo');  // atalho da faixa de números
+    var params = new URLSearchParams(location.search);
+    var tipo = params.get('tipo');  // atalho da faixa de números
     if (tipo) {
       var alvo = caixa.querySelector('button[data-campo="tipo"][data-valor="' + tipo + '"]');
       if (alvo) { alvo.setAttribute('aria-pressed', 'true'); aplicar(); }
+    }
+    if (busca && (params.get('buscar') === '1' || location.hash === '#' + busca.id) && tela.offsetParent !== null) {
+      busca.focus();
     }
     var limpar = tela.querySelector('.limpar');
     if (limpar) limpar.addEventListener('click', function () {
@@ -188,18 +197,24 @@ def card(c: dict, prefixo: str = "", raiz: str = "../") -> str:
     return f'<a class="{classe}" href="{E(href)}"{dados}>{miolo}</a>'
 
 
-def _filtros(tela: str) -> str:
-    grupos = "".join(
-        f'<fieldset class="grupo" data-grupo="{g}"><legend>{E(rot)}</legend>'
-        + "".join(f'<button type="button" data-campo="{campo}" data-valor="{E(v)}" aria-pressed="false">{E(n)}</button>'
-                  for v, n in valores.items())
-        + "</fieldset>"
-        for g, campo, rot, valores in GRUPOS)
-    caixa = f'<div class="filtros">{grupos}</div>'
-    busca = '<input type="search" class="busca" aria-label="Buscar no catálogo" placeholder="Buscar: costura, matemática, 6º ano…">'
+def _grupo_filtro(g: str, campo: str, rot: str, valores: dict) -> str:
+    return (f'<fieldset class="grupo" data-grupo="{g}"><legend>{E(rot)}</legend>'
+            + "".join(f'<button type="button" data-campo="{campo}" data-valor="{E(v)}" aria-pressed="false">{E(n)}</button>'
+                      for v, n in valores.items())
+            + "</fieldset>")
+
+
+def _filtros(tela: str, modo_site: bool = True) -> str:
+    busca = f'<input type="search" id="busca-{tela}" class="busca" aria-label="Buscar no catálogo" placeholder="Buscar: costura, matemática, 6º ano…">'
     if tela == "cel":
-        return busca + f'<details class="filtrar"><summary>Filtrar</summary>{caixa}</details>'
-    return busca + caixa
+        todos = "".join(_grupo_filtro(*x) for x in GRUPOS)
+        return busca + f'<details class="filtrar"><summary>Filtrar</summary><div class="filtros">{todos}</div></details>'
+    principal = _grupo_filtro(*GRUPOS[0])
+    extras = "".join(_grupo_filtro(*x) for x in GRUPOS[1:])
+    aberto = "" if modo_site else " open"
+    return (f'<div class="filtros"><div class="barra-catalogo">{busca}{principal}</div>'
+            f'<details class="filtrar-mais"{aberto}><summary>Mais filtros (disciplina, tempo, complexidade, ano)</summary>'
+            f'<div class="filtros-extra">{extras}</div></details></div>')
 
 
 def _topo(tela, raiz, ativo, com_pular=True):
@@ -210,10 +225,7 @@ def _topo(tela, raiz, ativo, com_pular=True):
 
 
 def _rodape(raiz):
-    redes = "".join(f'<img src="{raiz}_base/icones/{r}.svg" alt="{n}">' for r, n in
-                    [("instagram", "Instagram"), ("facebook", "Facebook"), ("youtube", "YouTube"), ("linkedin", "LinkedIn")])
-    return (f'<footer class="rodape"><span>Lab Escola 3D · projeto de extensão da UFRJ · <a href="{raiz}sobre/" style="color:inherit">sobre este protótipo</a> · <a href="{raiz}contribuir/" style="color:inherit">contato</a></span>'
-            f'<div class="redes">{redes}</div></footer>')
+    return rodape(raiz)
 
 
 def _numeros(cards, catalogo=""):
@@ -251,7 +263,7 @@ def render_catalogo(raiz_rel: str = "../", prefixo_card: str = "", catalogo_href
             + '<div class="faixa"><span class="selo">Catálogo aberto</span><h1 style="margin-top:16px">Materiais para usar na sua aula</h1>'
               '<p>Jogos, oficinas, peças 3D e manuais criados pelo Lab Escola 3D com escolas públicas do Rio. Tudo gratuito, para baixar e adaptar.</p></div>'
             + _numeros(cards, catalogo_href)
-            + '<div class="bloco">' + _filtros(tela)
+            + '<div class="bloco bloco-catalogo">' + _filtros(tela, modo_site=modo_site)
             + '<h2 class="sr-only">Materiais disponíveis</h2>'
             + f'<p class="contagem" role="status" aria-live="polite">Mostrando {len(cards)} de {len(cards)} resultados</p>'
             + '<div class="vazio" hidden><p>Nenhum material com esses filtros.</p>'

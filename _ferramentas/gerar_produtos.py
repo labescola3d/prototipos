@@ -353,20 +353,25 @@ def menu(raiz, ativo="", cel=False):
     links = "".join(f'<a class="ativo" href="{raiz}{h}">{n}</a>' if n == ativo else f'<a href="{raiz}{h}">{n}</a>'
                     for n, h in ITENS_MENU)
     if cel:
-        return (f'<details class="menu-cel"><summary><img class="icone" src="{raiz}_base/icones/menu.svg" alt="Abrir o menu">'
-                f'</summary><nav>{links}</nav></details>')
-    return (f'<nav class="menu">{links}<a href="{raiz}em-obras/"><img class="icone" src="{raiz}_base/icones/lupa.svg" '
-            f'alt="Buscar no catálogo (em obras)"></a></nav>')
+        return (f'<div class="acoes-cel"><a class="lupa" href="{raiz}catalogo/?buscar=1#busca-cel">'
+                f'<img class="icone" src="{raiz}_base/icones/lupa.svg" alt="Buscar no catálogo"></a>'
+                f'<details class="menu-cel"><summary><img class="icone" src="{raiz}_base/icones/menu.svg" alt="Abrir o menu">'
+                f'</summary><nav>{links}</nav></details></div>')
+    return (f'<nav class="menu">{links}<a class="lupa" href="{raiz}catalogo/?buscar=1#busca-pc">'
+            f'<img class="icone" src="{raiz}_base/icones/lupa.svg" alt="Buscar no catálogo"></a></nav>')
 
 
 def cabecalho_simples(raiz, ativo=""):
     """Cabeçalho das páginas que não vêm do gerador de telas (Sobre, Licença, editores...): logo + o mesmo menu."""
     links = "".join(f'<a href="{raiz}{h}" style="color:{"#F2F2F2" if n == ativo else "#3026AD"};background:{"#3026AD" if n == ativo else "transparent"};'
                     f'text-decoration:none;font-weight:700;padding:8px 12px;border-radius:0">{n}</a>' for n, h in ITENS_MENU)
+    lupa = (f'<a class="lupa" href="{raiz}catalogo/?buscar=1" '
+            f'style="display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding:8px">'
+            f'<img src="{raiz}_base/icones/lupa.svg" alt="Buscar no catálogo" style="width:20px;height:20px;display:block"></a>')
     return ('<header class="cab" style="background:#F2F2F2;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;'
             'padding:12px 20px;font:14px/1.3 \'Source Sans 3\',system-ui,sans-serif;border-bottom:1px solid #3026AD">'
             f'<a href="{raiz}"><img src="{LOGO}" alt="Lab Escola 3D — início" style="height:44px;width:auto;display:block"></a>'
-            f'<nav style="display:flex;flex-wrap:wrap;gap:4px">{links}</nav></header>')
+            f'<nav style="display:flex;flex-wrap:wrap;gap:4px;align-items:center">{links}{lupa}</nav></header>')
 
 
 CSS_MODO_SITE = """
@@ -378,7 +383,8 @@ CSS_MODO_SITE = """
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; } }
 """
 
-CSS_MENU_CEL = """.menu-cel { position: relative; } .menu-cel summary { list-style: none; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; padding: 10px; } .menu-cel summary::-webkit-details-marker { display: none; }
+CSS_MENU_CEL = """.acoes-cel { display: flex; align-items: center; gap: 4px; } .acoes-cel .lupa { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; }
+.menu-cel { position: relative; } .menu-cel summary { list-style: none; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; padding: 10px; } .menu-cel summary::-webkit-details-marker { display: none; }
 .menu-cel nav { position: absolute; right: 0; top: 44px; background: #fff; box-shadow: 0 4px 16px rgba(0,0,0,.15); border-radius: 10px;
   display: flex; flex-direction: column; min-width: 190px; z-index: 10; }
 .menu-cel nav a { padding: 14px 18px; color: var(--roxo); text-decoration: none; font-weight: 700; border-bottom: 1px solid #eee; }
@@ -412,6 +418,27 @@ def onda_hero(raiz: str) -> str:
         f'<img class="mosaico-topo" src="{base}/mosaico-triangulos.svg" alt="">'
         '</div>'
     )
+
+
+REDES_SOCIAIS = [
+    ("instagram", "Instagram do Lab Escola 3D", "https://www.instagram.com/labescola3d/"),
+    ("facebook", "Facebook do Lab Escola 3D", "https://www.facebook.com/labescola3d?locale=pt_BR"),
+    ("youtube", "YouTube do Lab Escola 3D", "https://www.youtube.com/@labescola3d"),
+    ("linkedin", "LinkedIn do Lab Escola 3D", "https://www.linkedin.com/company/labescola3d/posts/?feedView=all"),
+]
+
+
+def rodape(raiz: str) -> str:
+    """Rodapé padrão das telas com links oficiais das redes sociais do Lab."""
+    redes = "".join(
+        f'<a href="{url}" target="_blank" rel="noopener noreferrer">'
+        f'<img src="{raiz}_base/icones/{slug}.svg" alt="{rotulo} (abre em nova aba)"></a>'
+        for slug, rotulo, url in REDES_SOCIAIS
+    )
+    return (f'<footer class="rodape"><span>Lab Escola 3D · projeto de extensão da UFRJ · '
+            f'<a href="{raiz}sobre/" style="color:inherit">sobre este protótipo</a> · '
+            f'<a href="{raiz}contribuir/" style="color:inherit">contato</a></span>'
+            f'<div class="redes">{redes}</div></footer>')
 
 
 def estilo(*nomes, extra="", modo_site=True):
@@ -542,10 +569,7 @@ def _tela(p, tela, prefixo_local="", raiz="../../", com_pular=True):
     origem = "".join(f"<li>{E(x)}</li>" for x in p["origem"])
     partes.append(f'<div class="secao duas"><div><h2>De onde veio</h2><ul class="origem">{origem}</ul></div>'
                   f'<div><h2>Créditos</h2><p class="creditos">{E(p["creditos"])}</p></div></div>')
-    redes = "".join(f'<img src="{raiz}_base/icones/{r}.svg" alt="{n}">' for r, n in
-                    [("instagram", "Instagram"), ("facebook", "Facebook"), ("youtube", "YouTube"), ("linkedin", "LinkedIn")])
-    partes.append(f'</main><footer class="rodape"><span>Lab Escola 3D · projeto de extensão da UFRJ · <a href="{raiz}sobre/" style="color:inherit">sobre este protótipo</a> · <a href="{raiz}contribuir/" style="color:inherit">contato</a></span>'
-                  f'<div class="redes">{redes}</div></footer></section>')
+    partes.append(f'</main>{rodape(raiz)}</section>')
     return "\n".join(partes)
 
 

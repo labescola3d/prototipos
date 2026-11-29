@@ -101,6 +101,26 @@ class TestCatalogo(unittest.TestCase):
         self.assertIn('<p class="contagem" role="status" aria-live="polite">Mostrando 15 de 15 resultados</p>', self.pc)
         self.assertIn("contagem.textContent", self.html)
 
+    def test_catalogo_compacta_filtros_secundarios_no_desktop_e_mantem_canva_aberto(self):
+        from gerar_paginas import render_catalogo
+
+        self.assertIn('<details class="filtrar-mais">', self.pc)
+        self.assertNotIn('<details class="filtrar-mais" open', self.pc)
+        idx_filtros = self.pc.index('<div class="filtros">')
+        idx_mais = self.pc.index('<details class="filtrar-mais">')
+        self.assertLess(idx_filtros, self.pc.index('data-grupo="tipo"'))
+        self.assertLess(self.pc.index('data-grupo="tipo"'), idx_mais)
+        for g in ("disciplina", "tempo", "complexidade", "etapa"):
+            self.assertGreater(self.pc.index(f'data-grupo="{g}"'), idx_mais)
+
+        canva_pc = render_catalogo(modo_site=False).split('<section class="tela tela--cel"')[0]
+        self.assertIn('<details class="filtrar-mais" open>', canva_pc)
+
+        regra_summary = re.search(r"\.filtrar summary,\s*\.filtrar-mais summary\s*\{([^}]+)\}", self.pc)
+        self.assertIsNotNone(regra_summary)
+        self.assertIn("min-height: 44px", regra_summary.group(1))
+        self.assertNotIn("inline-flex", regra_summary.group(1))
+
 
 class TestHome(unittest.TestCase):
     @classmethod
