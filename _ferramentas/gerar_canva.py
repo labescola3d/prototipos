@@ -12,7 +12,7 @@ from urllib.parse import urljoin
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from gerar_identidade import URL_BASE_PUBLICA, gerar_canva_manual  # noqa: E402
-from gerar_institucionais import CONTRIBUIR, CSS, CSS_OBRAS, EM_OBRAS, LICENCA, RODAPE  # noqa: E402
+from gerar_institucionais import CONTRIBUIR, CSS, CSS_OBRAS, EM_OBRAS, LICENCA, RODAPE, SOBRE_O_LAB  # noqa: E402
 from gerar_manuais import render_manuais  # noqa: E402
 from gerar_paginas import _escrever, render_catalogo, render_home  # noqa: E402
 from gerar_produtos import PRODUTOS, cabecalho_simples, pagina  # noqa: E402
@@ -26,6 +26,7 @@ TELAS_CANVA = [
     "manuais",
     "licenca",
     "contribuir",
+    "sobre-o-lab",
     "em-obras",
 ]
 
@@ -34,7 +35,7 @@ body { background: #d9d9d9; }
 .tela { background: #F2F2F2; margin: 40px auto; position: relative; overflow: hidden; }
 .tela--pc { width: 1440px; }
 .tela--cel { width: 375px; }
-.tela--cel .tres, .tela--cel .dois { grid-template-columns: 1fr; }
+.tela--cel .tres, .tela--cel .dois, .tela--cel .equipe { grid-template-columns: 1fr; }
 .tela--cel h1 { font-size: 36px; }
 .tela--cel .m { width: 155px; }
 """
@@ -96,6 +97,7 @@ def _render_indice() -> str:
         ("manuais", "Manuais", "Coleção Manual Maker em 6 volumes", "../manuais/"),
         ("licenca", "Licença e como usar", "Resumo da CC BY-NC-SA 4.0 e uso opcional no Canva", "../licenca/"),
         ("contribuir", "Como contribuir", "Envio de adaptações e sugestões", "../contribuir/"),
+        ("sobre-o-lab", "Sobre o Lab", "Onde fica o Lab, como trabalhamos e a equipe", "../sobre-o-lab/"),
         ("em-obras", "Em obras", "Tela de construção com Tom e Vit", "../em-obras/"),
     ]
     cartoes = "".join(
@@ -153,6 +155,7 @@ def gerar_todos_canva(raiz: str) -> list[str]:
         "manuais": render_manuais(raiz_rel="../../", modo_site=False, com_faixa=False),
         "licenca": render_institucional("Licença e como usar", LICENCA, "Como usar", "licenca"),
         "contribuir": render_institucional("Como contribuir", CONTRIBUIR, "Contribuir", "contribuir"),
+        "sobre-o-lab": render_institucional("Sobre o Lab", SOBRE_O_LAB, "Sobre o Lab", "sobre-o-lab"),
         "em-obras": render_institucional("Em obras", EM_OBRAS, "", "em-obras"),
     }
     saidas = [_escrever(os.path.join(raiz, "canva", "index.html"), _render_indice())]

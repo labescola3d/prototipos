@@ -400,6 +400,49 @@ class TestChecar(unittest.TestCase):
                     self.assertIn(url, anchors, (nome, icone))
                     self.assertIn(f'<a href="{url}" target="_blank" rel="noopener noreferrer"><img src=', bloco, (nome, icone))
 
+    def test_sobre_o_lab_tem_endereco_g209_equipe_e_menu_aponta_para_ela(self):
+        from gerar_canva import render_institucional
+        from gerar_institucionais import LICENCA, SOBRE_O_LAB, pagina as inst_pagina
+        from gerar_manuais import render_manuais
+        from gerar_paginas import render_catalogo, render_home
+        from gerar_produtos import ITENS_MENU, PRODUTOS, pagina as prod_pagina
+
+        self.assertIn(("Sobre o Lab", "sobre-o-lab/"), ITENS_MENU)
+        self.assertNotIn(("Sobre o Lab", "em-obras/"), ITENS_MENU)
+
+        for nome, doc, pref in (
+            ("home", render_home(), ""),
+            ("catalogo", render_catalogo(), "../"),
+            ("produto", prod_pagina(PRODUTOS[0]), "../../"),
+            ("manuais", render_manuais(), "../"),
+            ("licenca", inst_pagina("Licença", LICENCA), "../"),
+        ):
+            self.assertIn(f'href="{pref}sobre-o-lab/"', doc, nome)
+
+        sobre_lab = inst_pagina("Sobre o Lab", SOBRE_O_LAB, "Sobre o Lab")
+        for trecho in (
+            "Sala G209",
+            "21941-909",
+            "labescola3d@gmail.com",
+            "<h3>Gestão</h3>",
+            "<h3>Educacional</h3>",
+            "<h3>Comunicação</h3>",
+            "Carla Cipolla",
+            "Raiane Pacheco",
+            "Ivan Silveira",
+            "Carlos Gonçalves",
+            "Eduardo Cóser",
+            "Gleyciane Alves Macedo",
+            "Lucas Roger",
+        ):
+            self.assertIn(trecho, sobre_lab)
+
+        canva_sobre = render_institucional("Sobre o Lab", SOBRE_O_LAB, "Sobre o Lab", "sobre-o-lab")
+        self.assertIn("Sala G209", canva_sobre)
+        self.assertIn("Gestão", canva_sobre)
+        self.assertNotIn("@media", canva_sobre)
+        self.assertNotIn("<script", canva_sobre)
+
 
 if __name__ == "__main__":
     unittest.main()
