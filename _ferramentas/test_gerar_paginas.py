@@ -163,6 +163,28 @@ class TestHome(unittest.TestCase):
         self.assertNotIn("sub-menu", self.html)
         self.assertNotIn("seta-baixo", self.html)
 
+    def test_home_de_feira_tem_3_atalhos_e_catalogo_aceita_filtros_por_url(self):
+        from gerar_paginas import FILTRO_JS
+
+        self.assertIn('<div class="atalhos">', self.pc)
+        self.assertEqual(self.pc.count('class="atalho"'), 3)
+        for href, titulo in (
+            ("catalogo/?tipo=jogo", "Vi na visita"),
+            ("catalogo/?tempo=ate-50", "Tenho 45 min"),
+            ("catalogo/?complexidade=facil", "Sem impressora 3D"),
+        ):
+            self.assertIn(f'href="{href}"', self.pc)
+            self.assertIn(titulo, self.pc)
+        self.assertNotIn('<div class="numeros">', self.pc)
+        self.assertIn('href="sobre-o-lab/"', self.pc)
+        self.assertIn("Saiba mais sobre o Lab", self.pc)
+        self.assertIn('href="licenca/"', self.pc)
+        self.assertIn("Como usar e adaptar", self.pc)
+
+        for chave in ("tempo", "complexidade", "disciplina", "etapa"):
+            self.assertIn(f"'{chave}'", FILTRO_JS)
+        self.assertIn("closest('details')", FILTRO_JS)
+
 
 if __name__ == "__main__":
     unittest.main()

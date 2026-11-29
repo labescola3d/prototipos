@@ -15,6 +15,11 @@ from gerar_produtos import LOGO, estilo, faixa_alfa, menu, onda_hero, rodape  # 
 
 E = html.escape
 DESTAQUES = ["investigadoras-do-conhecimento", "expedicao-sonora", "oficina-de-gamificacao", "antropolojogo"]
+ATALHOS_HOME = [
+    ("Vi na visita", "Jogos das mesas de visita e feiras, prontos para baixar.", "?tipo=jogo"),
+    ("Tenho 45 min", "Materiais que cabem em 1 tempo de aula (até 50 min).", "?tempo=ate-50"),
+    ("Sem impressora 3D", "Só imprimir em folha comum e levar para a turma.", "?complexidade=facil"),
+]
 RAIZ_SITE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 
 # Grupos do filtro: (nome do grupo, atributo data-* do card, rótulo, {valor: rótulo do botão})
@@ -56,8 +61,16 @@ a.numero:hover span, a.numero:focus-visible span { text-decoration: underline; }
 .passos-home { display: grid; }
 .passo b { display: block; font-family: var(--titulo); font-size: 28px; color: var(--roxo); text-transform: uppercase; }
 .circuito-divisor { display: block; width: min(560px, 100%); height: auto; margin: 0 auto 24px; opacity: 0.85; }
+.atalhos { display: grid; }
+.atalho { display: flex; flex-direction: column; gap: 6px; background: var(--branco); border: 1px solid var(--roxo); border-radius: 16px; padding: 20px 24px; text-decoration: none; min-height: 44px; }
+.atalho:hover, .atalho:focus-visible { border-color: var(--laranja); }
+.atalho b { font-family: var(--titulo); font-weight: 900; font-size: 30px; line-height: 1.05; color: var(--roxo); text-transform: uppercase; }
+.atalho span { font-size: 14px; line-height: 21px; color: var(--texto); }
+.atalho .atalho-seta { margin-top: auto; padding-top: 6px; font-size: 13px; font-weight: 700; color: var(--laranja-texto); }
+.saiba-mais-acoes { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
 .tela--pc .faixa { padding: 100px 160px 40px; }
 .tela--pc .faixa p { font-size: 20px; line-height: 30px; max-width: 760px; margin: 16px 0 28px; }
+.tela--pc .atalhos { grid-template-columns: repeat(3, 1fr); gap: 24px; padding: 0 160px; }
 .tela--pc .numeros { grid-template-columns: repeat(4, 1fr); gap: 24px; padding: 0 160px; }
 .tela--pc .numero b { font-size: 48px; line-height: 48px; }
 .tela--pc .bloco { padding: 64px 160px 0; }
@@ -71,6 +84,7 @@ a.numero:hover span, a.numero:focus-visible span { text-decoration: underline; }
 .tela--pc .rodape { margin-top: 80px; padding: 32px 160px 48px; display: flex; justify-content: space-between; }
 .tela--cel .faixa { padding: 60px 20px 28px; }
 .tela--cel .faixa p { font-size: 17px; line-height: 26px; margin: 12px 0 22px; }
+.tela--cel .atalhos { grid-template-columns: 1fr; gap: 14px; padding: 0 20px; }
 .tela--cel .numeros { grid-template-columns: 1fr 1fr; gap: 16px; padding: 0 20px; }
 .tela--cel .numero b { font-size: 34px; line-height: 36px; }
 .tela--cel .bloco { padding: 44px 20px 0; }
@@ -113,11 +127,19 @@ FILTRO_JS = r"""<script>
     });
     if (busca) busca.addEventListener('input', aplicar);
     var params = new URLSearchParams(location.search);
-    var tipo = params.get('tipo');  // atalho da faixa de números
-    if (tipo) {
-      var alvo = caixa.querySelector('button[data-campo="tipo"][data-valor="' + tipo + '"]');
-      if (alvo) { alvo.setAttribute('aria-pressed', 'true'); aplicar(); }
-    }
+    var mudou = false;
+    [['tipo', 'tipo'], ['disciplina', 'disciplinas'], ['tempo', 'tempo'], ['complexidade', 'complexidade'], ['etapa', 'etapas']].forEach(function (par) {
+      var val = params.get(par[0]);
+      if (!val) return;
+      var alvo = caixa.querySelector('button[data-campo="' + par[1] + '"][data-valor="' + val + '"]');
+      if (alvo) {
+        alvo.setAttribute('aria-pressed', 'true');
+        var det = alvo.closest('details');
+        if (det) det.open = true;
+        mudou = true;
+      }
+    });
+    if (mudou) aplicar();
     if (busca && (params.get('buscar') === '1' || location.hash === '#' + busca.id) && tela.offsetParent !== null) {
       busca.focus();
     }
@@ -279,6 +301,16 @@ def gerar_catalogo(raiz: str) -> str:
     return _escrever(os.path.join(raiz, "catalogo", "index.html"), render_catalogo())
 
 
+def _atalhos_home(prefixo_catalogo: str) -> str:
+    """Três atalhos de feira na Home apontando para o Catálogo filtrado."""
+    itens = "".join(
+        f'<a class="atalho" href="{E(prefixo_catalogo + qs)}"><b>{E(tit)}</b>'
+        f'<span>{E(desc)}</span><span class="atalho-seta" aria-hidden="true">Ver materiais →</span></a>'
+        for tit, desc, qs in ATALHOS_HOME
+    )
+    return f'<div class="atalhos">{itens}</div>'
+
+
 def render_home(raiz_rel: str = "", prefixo_catalogo: str = "catalogo/",
                 modo_site: bool = True, com_faixa: bool = True) -> str:
     cards = carregar()
@@ -294,12 +326,14 @@ def render_home(raiz_rel: str = "", prefixo_catalogo: str = "catalogo/",
               '<h1 style="margin-top:16px">Materiais para usar na sua aula</h1>'
               '<p>Jogos, formações e manuais criados com professoras e professores da rede pública do Rio. Gratuitos, para baixar, imprimir e adaptar à sua turma.</p>'
               f'<a class="botao botao--grande" href="{E(prefixo_catalogo)}">Ver o catálogo</a></div>'
-            + _numeros(cards, prefixo_catalogo)
+            + _atalhos_home(prefixo_catalogo)
             + '<div class="bloco"><h2>Em destaque</h2><div class="cards quatro">'
             + "".join(card(c, prefixo_catalogo, raiz_rel) for c in destaques) + "</div></div>"
             + '<div class="bloco"><h2>O que é o Lab Escola 3D</h2>'
               '<p>Um projeto de extensão da UFRJ que leva a cultura maker, o design e as tecnologias digitais para a escola pública. '
-              'Trabalhamos junto com o professor, a partir das necessidades reais da sala de aula, e devolvemos tudo o que criamos como material aberto.</p></div>'
+              'Trabalhamos junto com o professor, a partir das necessidades reais da sala de aula, e devolvemos tudo o que criamos como material aberto.</p>'
+              f'<div class="saiba-mais-acoes"><a class="botao botao--claro" href="{E(raiz_rel)}sobre-o-lab/">Saiba mais sobre o Lab →</a>'
+              f'<a class="botao botao--claro" href="{E(raiz_rel)}licenca/">Como usar e adaptar →</a></div></div>'
             + f'<div class="bloco"><img class="circuito-divisor" src="{E(raiz_rel)}identidade/elementos/canva-2026/linhas-circuito_laranja.svg" alt="" aria-hidden="true"><h2>Como fazemos</h2><div class="passos-home">'
               '<div class="passo"><b>1 · Visita</b><p>Vamos à escola, ouvimos os professores e conhecemos o colaboratório.</p></div>'
               '<div class="passo"><b>2 · Produto</b><p>Criamos juntos jogos, oficinas e roteiros, testados com as turmas.</p></div>'
