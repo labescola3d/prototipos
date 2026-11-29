@@ -143,6 +143,17 @@ class TestChecar(unittest.TestCase):
             self.assertIn("border-bottom:1px solid #3026AD", ed_html, ed)
             self.assertIn("#B34D00", ed_html, ed)
 
+    def test_salto_de_nivel_de_titulo_falha(self):
+        self.assertIn("salto", rodar(BOA.replace("<h1>Titulo</h1>", "<h1>A</h1><h3>B</h3>")))
+        self.assertEqual(rodar(BOA.replace("<h1>Titulo</h1>", "<h1>A</h1><h2>B</h2><h3>C</h3>")), "")
+        dupla = BOA.replace("</section>", "<h1>PC</h1><h2>Meio</h2><h3>Fim</h3></section>", 1)
+        self.assertEqual(rodar(dupla), "")
+
+    def test_outline_none_no_style_falha(self):
+        self.assertIn("outline", rodar(BOA.replace("<style>.x{}</style>", "<style>a:focus{outline:none}</style>")))
+        self.assertIn("outline", rodar(BOA.replace("<style>.x{}</style>", "<style>input{outline: 0;}</style>")))
+        self.assertEqual(rodar(BOA.replace("<style>.x{}</style>", "<style>a:focus-visible{outline:3px solid #B34D00}</style>")), "")
+
     def test_card_externo_tem_credito_e_destino(self):
         self.assertIn("externo", rodar(BOA.replace(' data-autoria="Raiane"', "")))
         self.assertIn("externo", rodar(BOA.replace('href="https://ludopedia.com.br/jogo/x"', 'href="x/"')))

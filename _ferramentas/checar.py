@@ -23,6 +23,8 @@ class _Leitor(HTMLParser):
         self.problemas = []
         self.pilha = []          # True quando a tag aberta é uma tela
         self.fora_de_script = True
+        self.ultimo_h = 0
+        self.em_style = False
 
     def _p(self, msg):
         self.problemas.append(msg)
@@ -35,6 +37,12 @@ class _Leitor(HTMLParser):
                 self._p("tela aninhada dentro de outra tela")
             if not a.get("data-label"):
                 self._p("tela sem data-label")
+            self.ultimo_h = 0
+        if tag in ("h1", "h2", "h3", "h4", "h5", "h6"):
+            n = int(tag[1])
+            if self.ultimo_h and n - self.ultimo_h > 1:
+                self._p(f"salto de nível de título: h{self.ultimo_h} -> h{n}")
+            self.ultimo_h = n
         if tag == "i" and any(c.startswith("fa") for c in classes):
             self._p("ícone de fonte (use SVG ou imagem)")
         if tag == "link" and re.search(r"font-?awesome", a.get("href") or "", re.I):
@@ -66,16 +74,22 @@ class _Leitor(HTMLParser):
                 self._p("card externo sem data-autoria ou sem destino https://")
         if tag in ("script", "style"):
             self.fora_de_script = False
+        if tag == "style":
+            self.em_style = True
         if tag not in VAZIOS:
             self.pilha.append(a.get("data-document-role") == "page")
 
     def handle_endtag(self, tag):
         if tag in ("script", "style"):
             self.fora_de_script = True
+        if tag == "style":
+            self.em_style = False
         if tag not in VAZIOS and self.pilha:
             self.pilha.pop()
 
     def handle_data(self, data):
+        if self.em_style and re.search(r"\boutline\s*:\s*(?:none|0)(?:\s*;|\s*\}|\s*!important)", data, re.I):
+            self._p("outline removido no CSS (mantém foco visível)")
         texto = data
         for e in EMAIL_INSTITUCIONAL:
             texto = texto.replace(e, "")
