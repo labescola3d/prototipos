@@ -375,9 +375,10 @@ CSS_MODO_SITE = """
   .tela--pc { width: auto; max-width: 1440px; margin: 0 auto; } }
 @media (max-width: 1199px) { body { background: var(--fundo); } .tela--pc { display: none; }
   .tela--cel { width: auto; margin: 0; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; } }
 """
 
-CSS_MENU_CEL = """.menu-cel { position: relative; } .menu-cel summary { list-style: none; cursor: pointer; } .menu-cel summary::-webkit-details-marker { display: none; }
+CSS_MENU_CEL = """.menu-cel { position: relative; } .menu-cel summary { list-style: none; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; padding: 10px; } .menu-cel summary::-webkit-details-marker { display: none; }
 .menu-cel nav { position: absolute; right: 0; top: 44px; background: #fff; box-shadow: 0 4px 16px rgba(0,0,0,.15); border-radius: 10px;
   display: flex; flex-direction: column; min-width: 190px; z-index: 10; }
 .menu-cel nav a { padding: 14px 18px; color: var(--roxo); text-decoration: none; font-weight: 700; border-bottom: 1px solid #eee; }

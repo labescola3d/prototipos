@@ -37,7 +37,12 @@ a{color:#3026AD}
 .aviso{background:#fff;border-left:5px solid #E3630D;border-radius:8px;padding:12px 16px;margin:16px 0}
 .pequeno{font-size:14px;color:#555}
 footer{max-width:860px;margin:0 auto;padding:0 16px 40px;font-size:14px;color:#555}
+.pular{position:absolute;left:-9999px;top:8px;background:#3026AD;color:#fff;padding:12px 18px;font-weight:700;text-decoration:none;z-index:100}
+.pular:focus{left:16px}
+:focus-visible{outline:3px solid #B34D00;outline-offset:2px}
+.crumb a,footer a{display:inline-block;padding:4px 0;min-height:24px}
 @media(max-width:700px){.tres,.dois{grid-template-columns:1fr}h1{font-size:36px}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 """
 
 FAIXA = ('<div class="alfa" style="background:#150E1F;color:#FFFFFF;font:14px/1.4 system-ui,sans-serif;padding:8px 16px;'

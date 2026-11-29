@@ -190,6 +190,30 @@ class TestChecar(unittest.TestCase):
         inst_canva = render_institucional("T", "<p>X</p>", "", "licenca")
         self.assertLess(inst_canva.index("</main>"), inst_canva.index("<footer"))
 
+    def test_alvos_de_toque_foco_e_reduced_motion(self):
+        from gerar_canva import render_institucional
+        from gerar_institucionais import CSS as inst_css
+        from gerar_produtos import CSS_MENU_CEL, CSS_MODO_SITE
+
+        raiz = os.path.dirname(os.path.dirname(BASE))
+        with open(os.path.join(raiz, "_base", "site.css"), encoding="utf-8") as f:
+            site = f.read()
+        with open(os.path.join(raiz, "_base", "produto.css"), encoding="utf-8") as f:
+            prod = f.read()
+        with open(os.path.join(raiz, "sobre", "index.html"), encoding="utf-8") as f:
+            sobre = f.read()
+
+        self.assertIn("min-width: 44px; min-height: 44px", CSS_MENU_CEL)
+        self.assertIn("prefers-reduced-motion: reduce", CSS_MODO_SITE)
+        self.assertIn("prefers-reduced-motion:reduce", inst_css)
+        self.assertIn("prefers-reduced-motion:reduce", sobre)
+        self.assertIn(".sr-only", site)
+        self.assertIn(".pular:focus", site)
+        for css_txt in (site, prod, inst_css, sobre):
+            self.assertIn(":focus-visible", css_txt)
+            self.assertRegex(css_txt, r"min-height:\s*24px")
+        self.assertNotIn("@media", render_institucional("T", "<p>X</p>", "", "licenca"))
+
     def test_card_externo_tem_credito_e_destino(self):
         self.assertIn("externo", rodar(BOA.replace(' data-autoria="Raiane"', "")))
         self.assertIn("externo", rodar(BOA.replace('href="https://ludopedia.com.br/jogo/x"', 'href="x/"')))
