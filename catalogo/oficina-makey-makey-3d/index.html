@@ -63,10 +63,10 @@ p { font-size: 16px; line-height: 29.71px; }
 /* Faixa gráfica decorativa sob o topo */
 .onda { position: absolute; left: 0; right: 0; height: 340px; overflow: hidden; pointer-events: none; z-index: 0; }
 .tela--pc .onda { top: 155px; }
-.tela--cel .onda { top: 110px; height: 220px; }
-.padrao-topo { width: 100%; height: 100%; object-fit: cover; opacity: 0.06; }
+.tela--cel .onda { top: 110px; height: 60px; }
+.padrao-topo { width: 100%; height: 100%; object-fit: cover; opacity: 0.02; }
 .mosaico-topo { position: absolute; top: 0; right: 0; height: 100%; width: auto; opacity: 0.18; }
-.tela--cel .mosaico-topo { opacity: 0.12; width: 45%; height: auto; }
+.tela--cel .mosaico-topo { opacity: 0.14; height: 100%; width: auto; }
 .tela main { position: relative; z-index: 1; }
 
 /* Botão: bloco único, sem flexbox no texto */
@@ -106,7 +106,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .frase { color: var(--laranja-texto); font-size: 20px; line-height: 28px; margin-top: 12px; }
 .baixar-bloco { position: relative; overflow: hidden; background: var(--roxo); color: var(--fundo); }
 .baixar-bloco > :not(.decor-canto) { position: relative; z-index: 1; }
-.decor-canto { position: absolute; top: 0; right: 0; width: 180px; height: 180px; opacity: 0.14; pointer-events: none; z-index: 0; }
+.decor-canto { position: absolute; top: 0; right: 0; width: 180px; height: 180px; opacity: 0.08; pointer-events: none; z-index: 0; }
 .baixar-bloco h2 { color: var(--fundo); }
 .baixar-bloco .meta { font-size: 14px; line-height: 22px; color: var(--roxo-claro); }
 .baixar-bloco .botao { background: var(--laranja-texto); color: var(--branco); border: 2px solid var(--branco); }
