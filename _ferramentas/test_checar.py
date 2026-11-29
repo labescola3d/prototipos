@@ -312,6 +312,27 @@ class TestChecar(unittest.TestCase):
             self.assertIn('aria-hidden="true"', tag)
             self.assertNotIn('class="capa"', tag)
 
+    def test_elementos_decorativos_preservam_contraste_wcag_aa(self):
+        import re
+        from gerar_institucionais import CSS as inst_css
+
+        with open(BASE, encoding="utf-8") as f:
+            site = f.read()
+        with open(os.path.join(os.path.dirname(BASE), "produto.css"), encoding="utf-8") as f:
+            prod = f.read()
+
+        m_padrao = re.search(r"\.padrao-topo\s*\{[^}]*opacity:\s*([0-9.]+)", site)
+        self.assertIsNotNone(m_padrao)
+        self.assertLessEqual(float(m_padrao.group(1)), 0.025)
+        self.assertRegex(site, r"\.tela--cel \.onda\s*\{[^}]*height:\s*60px")
+
+        m_canto_prod = re.search(r"\.decor-canto\s*\{[^}]*opacity:\s*([0-9.]+)", prod)
+        m_canto_inst = re.search(r"\.decor-canto\s*\{[^}]*opacity:\s*([0-9.]+)", inst_css)
+        self.assertIsNotNone(m_canto_prod)
+        self.assertIsNotNone(m_canto_inst)
+        self.assertLessEqual(float(m_canto_prod.group(1)), 0.09)
+        self.assertLessEqual(float(m_canto_inst.group(1)), 0.09)
+
 
 if __name__ == "__main__":
     unittest.main()

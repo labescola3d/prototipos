@@ -24,7 +24,7 @@ a{color:#3026AD}
 .tres b{display:block;font-family:'Big Shoulders Display',sans-serif;font-size:22px;color:#3026AD}
 .passos{position:relative;overflow:hidden;background:#3026AD;color:#fff;border-radius:10px;padding:18px 22px}
 .passos>:not(.decor-canto){position:relative;z-index:1}
-.decor-canto{position:absolute;top:0;right:0;width:150px;height:150px;opacity:.14;pointer-events:none;z-index:0}
+.decor-canto{position:absolute;top:0;right:0;width:150px;height:150px;opacity:.08;pointer-events:none;z-index:0}
 .passos h2{color:#fff;margin-top:0}
 .pergunta{background:#fff;border-radius:10px;padding:14px 18px;margin:10px 0;border-left:5px solid #3026AD}
 .pergunta h3{margin:0 0 4px;font-size:19px}
