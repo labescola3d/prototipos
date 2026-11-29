@@ -11,7 +11,7 @@ import unicodedata
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from catalogo import A_CONFIRMAR, COMPLEXIDADES, DISCIPLINAS, ETAPAS, TEMPOS, TIPOS, carregar  # noqa: E402
-from gerar_produtos import LOGO, estilo, faixa_alfa, menu, onda_hero  # noqa: E402
+from gerar_produtos import LOGO, estilo, faixa_alfa, menu, onda_hero, rodape  # noqa: E402
 
 E = html.escape
 DESTAQUES = ["investigadoras-do-conhecimento", "expedicao-sonora", "oficina-de-gamificacao", "antropolojogo"]
@@ -225,10 +225,7 @@ def _topo(tela, raiz, ativo, com_pular=True):
 
 
 def _rodape(raiz):
-    redes = "".join(f'<img src="{raiz}_base/icones/{r}.svg" alt="{n}">' for r, n in
-                    [("instagram", "Instagram"), ("facebook", "Facebook"), ("youtube", "YouTube"), ("linkedin", "LinkedIn")])
-    return (f'<footer class="rodape"><span>Lab Escola 3D · projeto de extensão da UFRJ · <a href="{raiz}sobre/" style="color:inherit">sobre este protótipo</a> · <a href="{raiz}contribuir/" style="color:inherit">contato</a></span>'
-            f'<div class="redes">{redes}</div></footer>')
+    return rodape(raiz)
 
 
 def _numeros(cards, catalogo=""):

@@ -420,6 +420,27 @@ def onda_hero(raiz: str) -> str:
     )
 
 
+REDES_SOCIAIS = [
+    ("instagram", "Instagram do Lab Escola 3D", "https://www.instagram.com/labescola3d/"),
+    ("facebook", "Facebook do Lab Escola 3D", "https://www.facebook.com/labescola3d?locale=pt_BR"),
+    ("youtube", "YouTube do Lab Escola 3D", "https://www.youtube.com/@labescola3d"),
+    ("linkedin", "LinkedIn do Lab Escola 3D", "https://www.linkedin.com/company/labescola3d/posts/?feedView=all"),
+]
+
+
+def rodape(raiz: str) -> str:
+    """Rodapé padrão das telas com links oficiais das redes sociais do Lab."""
+    redes = "".join(
+        f'<a href="{url}" target="_blank" rel="noopener noreferrer">'
+        f'<img src="{raiz}_base/icones/{slug}.svg" alt="{rotulo} (abre em nova aba)"></a>'
+        for slug, rotulo, url in REDES_SOCIAIS
+    )
+    return (f'<footer class="rodape"><span>Lab Escola 3D · projeto de extensão da UFRJ · '
+            f'<a href="{raiz}sobre/" style="color:inherit">sobre este protótipo</a> · '
+            f'<a href="{raiz}contribuir/" style="color:inherit">contato</a></span>'
+            f'<div class="redes">{redes}</div></footer>')
+
+
 def estilo(*nomes, extra="", modo_site=True):
     """CSS embutido na página: o Canva ignora folha de estilo externa."""
     css = "".join(open(os.path.join(BASE, n), encoding="utf-8").read() for n in nomes)
@@ -548,10 +569,7 @@ def _tela(p, tela, prefixo_local="", raiz="../../", com_pular=True):
     origem = "".join(f"<li>{E(x)}</li>" for x in p["origem"])
     partes.append(f'<div class="secao duas"><div><h2>De onde veio</h2><ul class="origem">{origem}</ul></div>'
                   f'<div><h2>Créditos</h2><p class="creditos">{E(p["creditos"])}</p></div></div>')
-    redes = "".join(f'<img src="{raiz}_base/icones/{r}.svg" alt="{n}">' for r, n in
-                    [("instagram", "Instagram"), ("facebook", "Facebook"), ("youtube", "YouTube"), ("linkedin", "LinkedIn")])
-    partes.append(f'</main><footer class="rodape"><span>Lab Escola 3D · projeto de extensão da UFRJ · <a href="{raiz}sobre/" style="color:inherit">sobre este protótipo</a> · <a href="{raiz}contribuir/" style="color:inherit">contato</a></span>'
-                  f'<div class="redes">{redes}</div></footer></section>')
+    partes.append(f'</main>{rodape(raiz)}</section>')
     return "\n".join(partes)
 
 
