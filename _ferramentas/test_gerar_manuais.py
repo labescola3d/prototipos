@@ -45,6 +45,10 @@ class TestManuais(unittest.TestCase):
         from gerar_paginas import gerar_catalogo
         self.assertIn('href="../manuais/"', ler(*os.path.relpath(gerar_catalogo(RAIZ), RAIZ).split(os.sep)))
 
+    def test_manuais_sem_salto_de_titulo_antes_dos_volumes(self):
+        self.assertIn('<h2 class="sr-only">Volumes da coleção</h2>', self.pc)
+        self.assertLess(self.pc.index('<h2 class="sr-only">Volumes da coleção</h2>'), self.pc.index('<div class="volumes">'))
+
 
 if __name__ == "__main__":
     unittest.main()

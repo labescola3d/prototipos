@@ -95,6 +95,12 @@ class TestCatalogo(unittest.TestCase):
         self.assertNotIn("reservada", h)
         self.assertIn("reservada", card(dict(base, imagem=None)))
 
+    def test_catalogo_sem_salto_de_titulo_e_com_contagem_aria_live(self):
+        self.assertIn('<h2 class="sr-only">Materiais disponíveis</h2>', self.pc)
+        self.assertLess(self.pc.index('<h2 class="sr-only">Materiais disponíveis</h2>'), self.pc.index('<div class="cards">'))
+        self.assertIn('<p class="contagem" role="status" aria-live="polite">Mostrando 15 de 15 resultados</p>', self.pc)
+        self.assertIn("contagem.textContent", self.html)
+
 
 class TestHome(unittest.TestCase):
     @classmethod

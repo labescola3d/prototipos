@@ -12,7 +12,7 @@ from gerar_produtos import cabecalho_simples  # noqa: E402
 EMAIL_LAB = "labescola3d@gmail.com"  # canal de envio (decisão do Lab, 18/11); [a confirmar se é o oficial]
 
 CSS = """body{margin:0;background:#F2F2F2;color:#150E1F;font:17px/1.55 'Source Sans 3',system-ui,sans-serif}
-main{max-width:860px;margin:0 auto;padding:28px 16px 56px}
+main{max-width:860px;margin:0 auto;padding:28px 16px 32px}
 h1,h2{font-family:'Big Shoulders Display',sans-serif;font-weight:700;color:#3026AD;line-height:1.1}
 h1{font-size:44px;margin:8px 0 12px}h2{font-size:28px;margin:32px 0 10px}
 a{color:#3026AD}
@@ -36,8 +36,14 @@ a{color:#3026AD}
 .check label{display:block;margin:8px 0}
 .aviso{background:#fff;border-left:5px solid #E3630D;border-radius:8px;padding:12px 16px;margin:16px 0}
 .pequeno{font-size:14px;color:#555}
-footer{margin-top:40px;font-size:14px;color:#555}
+footer{max-width:860px;margin:0 auto;padding:0 16px 40px;font-size:14px;color:#555}
+.pular{position:absolute;left:-9999px;top:8px;background:#3026AD;color:#fff;padding:12px 18px;font-weight:700;text-decoration:none;z-index:100}
+.pular:focus{left:16px}
+:focus-visible{outline:3px solid #B34D00;outline-offset:2px}
+.passos a:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.crumb a,footer a{display:inline-block;padding:4px 0;min-height:24px}
 @media(max-width:700px){.tres,.dois{grid-template-columns:1fr}h1{font-size:36px}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 """
 
 FAIXA = ('<div class="alfa" style="background:#150E1F;color:#FFFFFF;font:14px/1.4 system-ui,sans-serif;padding:8px 16px;'
@@ -54,7 +60,7 @@ def pagina(titulo, corpo, ativo=""):
             f'<title>{titulo} · Lab Escola 3D (protótipo)</title>\n'
             '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700'
             '&family=Source+Sans+3:wght@400;700&display=swap">\n'
-            f'<style>\n{CSS}{CSS_OBRAS}</style>\n</head>\n<body>\n{FAIXA}\n{cabecalho_simples("../", ativo)}\n<main>\n{corpo}\n{RODAPE}\n</main>\n</body>\n</html>\n')
+            f'<style>\n{CSS}{CSS_OBRAS}</style>\n</head>\n<body>\n<a class="pular" href="#conteudo">Ir para o conteúdo</a>\n{FAIXA}\n{cabecalho_simples("../", ativo)}\n<main id="conteudo" tabindex="-1">\n{corpo}\n</main>\n{RODAPE}\n</body>\n</html>\n')
 
 
 def perg(tag, cls, titulo, texto):

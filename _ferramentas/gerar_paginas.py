@@ -41,6 +41,7 @@ a.numero:hover span, a.numero:focus-visible span { text-decoration: underline; }
 .filtros button[aria-pressed="true"] { background: var(--roxo); color: var(--fundo); }
 .filtrar summary { cursor: pointer; font-weight: 700; color: var(--roxo); padding: 6px 0 12px; }
 .vazio p { margin-bottom: 14px; }
+.contagem { font-size: 14px; color: var(--cinza); margin: 0 0 16px; }
 .cards { display: grid; }
 .card[hidden] { display: none; }
 .card.externo { border-style: dashed; }
@@ -81,14 +82,15 @@ FILTRO_JS = r"""<script>
   function norm(s) { return s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase(); }
   document.querySelectorAll('.tela').forEach(function (tela) {
     var caixa = tela.querySelector('.filtros'); if (!caixa) return;
-    var busca = tela.querySelector('.busca'), vazio = tela.querySelector('.vazio');
+    var busca = tela.querySelector('.busca'), vazio = tela.querySelector('.vazio'), contagem = tela.querySelector('.contagem');
+    var cards = tela.querySelectorAll('.cards .card'), total = cards.length;
     function aplicar() {
       var ativos = {};
       caixa.querySelectorAll('button[aria-pressed="true"]').forEach(function (b) {
         (ativos[b.dataset.campo] = ativos[b.dataset.campo] || []).push(b.dataset.valor);
       });
       var termos = busca ? norm(busca.value.trim()).split(/\s+/).filter(Boolean) : [], vistos = 0;
-      tela.querySelectorAll('.cards .card').forEach(function (c) {
+      cards.forEach(function (c) {
         var ok = Object.keys(ativos).every(function (campo) {
           var tem = (c.dataset[campo] || '').split('|');
           return ativos[campo].some(function (v) { return tem.indexOf(v) >= 0; });
@@ -96,6 +98,7 @@ FILTRO_JS = r"""<script>
         c.hidden = !ok; if (ok) vistos++;
       });
       if (vazio) vazio.hidden = vistos > 0;
+      if (contagem) contagem.textContent = 'Mostrando ' + vistos + ' de ' + total + (vistos === 1 ? ' resultado' : ' resultados');
     }
     caixa.addEventListener('click', function (ev) {
       var b = ev.target.closest('button[data-campo]'); if (!b) return;
@@ -198,9 +201,10 @@ def _filtros(tela: str) -> str:
     return busca + caixa
 
 
-def _topo(tela, raiz, ativo):
+def _topo(tela, raiz, ativo, com_pular=True):
+    pular = f'<a class="pular" href="#conteudo-{tela}">Ir para o conteúdo</a>' if com_pular else ""
     nav = menu(raiz, ativo, cel=(tela != "pc"))
-    return (f'<header class="topo"><a href="{raiz or "./"}"><img class="logo" src="{LOGO}" alt="Lab Escola 3D"></a>{nav}</header>'
+    return (f'{pular}<header class="topo"><a href="{raiz or "./"}"><img class="logo" src="{LOGO}" alt="Lab Escola 3D"></a>{nav}</header>'
             '<div class="onda"></div>')
 
 
@@ -241,14 +245,18 @@ def render_catalogo(raiz_rel: str = "../", prefixo_card: str = "", catalogo_href
     for tela, rot in (("pc", "computador (1440)"), ("cel", "celular (375)")):
         telas.append(
             f'<section class="tela tela--{tela}" data-document-role="page" data-label="Catálogo · {rot}">'
-            + _topo(tela, raiz_rel, "Catálogo")
+            + _topo(tela, raiz_rel, "Catálogo", com_pular=modo_site)
+            + f'<main id="conteudo-{tela}" tabindex="-1">'
             + '<div class="faixa"><span class="selo">Catálogo aberto</span><h1 style="margin-top:16px">Materiais para usar na sua aula</h1>'
               '<p>Jogos, oficinas, peças 3D e manuais criados pelo Lab Escola 3D com escolas públicas do Rio. Tudo gratuito, para baixar e adaptar.</p></div>'
             + _numeros(cards, catalogo_href)
             + '<div class="bloco">' + _filtros(tela)
+            + '<h2 class="sr-only">Materiais disponíveis</h2>'
+            + f'<p class="contagem" role="status" aria-live="polite">Mostrando {len(cards)} de {len(cards)} resultados</p>'
             + '<div class="vazio" hidden><p>Nenhum material com esses filtros.</p>'
               '<button type="button" class="botao botao--claro limpar">Limpar filtros</button></div>'
             + '<div class="cards">' + "".join(card(c, prefixo=prefixo_card, raiz=raiz_rel) for c in cards) + "</div></div>"
+            + "</main>"
             + _rodape(raiz_rel) + "</section>")
     return _doc("Catálogo · Lab Escola 3D (protótipo)", raiz_rel, telas, FILTRO_JS if com_script else "",
                 modo_site=modo_site, com_faixa=com_faixa)
@@ -267,7 +275,8 @@ def render_home(raiz_rel: str = "", prefixo_catalogo: str = "catalogo/",
     for tela, rot in (("pc", "computador (1440)"), ("cel", "celular (375)")):
         telas.append(
             f'<section class="tela tela--{tela}" data-document-role="page" data-label="Home · {rot}">'
-            + _topo(tela, raiz_rel, "")
+            + _topo(tela, raiz_rel, "", com_pular=modo_site)
+            + f'<main id="conteudo-{tela}" tabindex="-1">'
             + '<div class="faixa"><span class="selo">Lab Escola 3D · extensão da UFRJ</span>'
               '<h1 style="margin-top:16px">Materiais para usar na sua aula</h1>'
               '<p>Jogos, formações e manuais criados com professoras e professores da rede pública do Rio. Gratuitos, para baixar, imprimir e adaptar à sua turma.</p>'
@@ -282,6 +291,7 @@ def render_home(raiz_rel: str = "", prefixo_catalogo: str = "catalogo/",
               '<div class="passo"><b>1 · Visita</b><p>Vamos à escola, ouvimos os professores e conhecemos o colaboratório.</p></div>'
               '<div class="passo"><b>2 · Produto</b><p>Criamos juntos jogos, oficinas e roteiros, testados com as turmas.</p></div>'
               '<div class="passo"><b>3 · Material aberto</b><p>Publicamos tudo aqui, para qualquer professora baixar e adaptar.</p></div></div></div>'
+            + "</main>"
             + _rodape(raiz_rel) + "</section>")
     return _doc("Lab Escola 3D (protótipo)", raiz_rel, telas, modo_site=modo_site, com_faixa=com_faixa)
 

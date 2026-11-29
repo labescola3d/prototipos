@@ -58,14 +58,16 @@ def render_manuais(raiz_rel: str = "../", modo_site: bool = True, com_faixa: boo
     for tela, rot in (("pc", "computador (1440)"), ("cel", "celular (375)")):
         telas.append(
             f'<section class="tela tela--{tela}" data-document-role="page" data-label="Manuais · {rot}">'
-            + _topo(tela, r, "Catálogo")
+            + _topo(tela, r, "Catálogo", com_pular=modo_site)
+            + f'<main id="conteudo-{tela}" tabindex="-1">'
             + '<div class="faixa"><span class="selo">Coleção · 2025</span><h1 style="margin-top:16px">Manual Maker</h1>'
               '<p>Guias gratuitos para levar a cultura maker, o Arduino, o Micro:bit, a impressão 3D e a horta escolar para a sala de aula. '
               'Cada volume pode ser usado sozinho.</p></div>'
-            + '<div class="bloco"><div class="volumes">' + "".join(_volume(v, r) for v in VOLUMES) + "</div>"
+            + '<div class="bloco"><h2 class="sr-only">Volumes da coleção</h2><div class="volumes">' + "".join(_volume(v, r) for v in VOLUMES) + "</div>"
             + f'<p class="meta" style="margin-top:24px">{E(LICENCA)} <a href="{r}licenca/" style="color:inherit">Como usar →</a></p></div>'
             + '<div class="bloco"><h2>De onde veio</h2><p>Produzido pelo Lab Escola 3D a partir das formações nos GETs. '
               'Créditos: equipe do projeto de extensão Lab Escola 3D (UFRJ/COPPE), 2025.</p></div>'
+            + "</main>"
             + _rodape(r) + "</section>")
     return _doc("Manual Maker · Lab Escola 3D (protótipo)", r, telas, modo_site=modo_site,
                 com_faixa=com_faixa).replace("</style>", CSS_EXTRA + "</style>", 1)

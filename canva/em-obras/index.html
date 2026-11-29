@@ -8,7 +8,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700&family=Source+Sans+3:wght@400;700&display=swap">
 <style>
 body{margin:0;background:#F2F2F2;color:#150E1F;font:17px/1.55 'Source Sans 3',system-ui,sans-serif}
-main{max-width:860px;margin:0 auto;padding:28px 16px 56px}
+main{max-width:860px;margin:0 auto;padding:28px 16px 32px}
 h1,h2{font-family:'Big Shoulders Display',sans-serif;font-weight:700;color:#3026AD;line-height:1.1}
 h1{font-size:44px;margin:8px 0 12px}h2{font-size:28px;margin:32px 0 10px}
 a{color:#3026AD}
@@ -32,7 +32,12 @@ a{color:#3026AD}
 .check label{display:block;margin:8px 0}
 .aviso{background:#fff;border-left:5px solid #E3630D;border-radius:8px;padding:12px 16px;margin:16px 0}
 .pequeno{font-size:14px;color:#555}
-footer{margin-top:40px;font-size:14px;color:#555}
+footer{max-width:860px;margin:0 auto;padding:0 16px 40px;font-size:14px;color:#555}
+.pular{position:absolute;left:-9999px;top:8px;background:#3026AD;color:#fff;padding:12px 18px;font-weight:700;text-decoration:none;z-index:100}
+.pular:focus{left:16px}
+:focus-visible{outline:3px solid #B34D00;outline-offset:2px}
+.passos a:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.crumb a,footer a{display:inline-block;padding:4px 0;min-height:24px}
 .obras{text-align:center}
 .fita{background:repeating-linear-gradient(-45deg,#FFC21A 0 22px,#150E1F 22px 44px);padding:8px 0;margin:18px -16px;overflow:hidden;transform:rotate(-1.5deg)}
 .fita span{display:inline-block;background:#FFC21A;color:#150E1F;font-family:'Big Shoulders Display',sans-serif;font-size:22px;letter-spacing:2px;padding:2px 14px;white-space:nowrap}
@@ -71,8 +76,8 @@ body { background: #d9d9d9; }
 <a class="botao" href="../../catalogo/">Ver o catálogo</a><a class="botao contorno" href="../../">Voltar ao início</a>
 <p class="pequeno">Esta é uma vitrine alfa: <a href="../../sobre/">saiba o que já está pronto</a>.</p>
 </div>
-<footer>Lab Escola 3D · projeto de extensão da UFRJ · materiais e código sob CC BY-NC-SA 4.0 · <a href="../../licenca/">licença e como usar</a> · <a href="../../contribuir/">como contribuir</a></footer>
 </main>
+<footer>Lab Escola 3D · projeto de extensão da UFRJ · materiais e código sob CC BY-NC-SA 4.0 · <a href="../../licenca/">licença e como usar</a> · <a href="../../contribuir/">como contribuir</a></footer>
 </section>
 
 <section class="tela tela--cel" data-document-role="page" data-label="Em obras · celular (375)">
@@ -91,8 +96,8 @@ body { background: #d9d9d9; }
 <a class="botao" href="../../catalogo/">Ver o catálogo</a><a class="botao contorno" href="../../">Voltar ao início</a>
 <p class="pequeno">Esta é uma vitrine alfa: <a href="../../sobre/">saiba o que já está pronto</a>.</p>
 </div>
-<footer>Lab Escola 3D · projeto de extensão da UFRJ · materiais e código sob CC BY-NC-SA 4.0 · <a href="../../licenca/">licença e como usar</a> · <a href="../../contribuir/">como contribuir</a></footer>
 </main>
+<footer>Lab Escola 3D · projeto de extensão da UFRJ · materiais e código sob CC BY-NC-SA 4.0 · <a href="../../licenca/">licença e como usar</a> · <a href="../../contribuir/">como contribuir</a></footer>
 </section>
 </body>
 </html>
