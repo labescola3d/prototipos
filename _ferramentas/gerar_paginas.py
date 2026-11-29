@@ -51,6 +51,7 @@ a.numero:hover span, a.numero:focus-visible span { text-decoration: underline; }
 .card .tags-card { font-size: 12px; line-height: 18px; color: var(--cinza); margin-top: 8px; }
 .passos-home { display: grid; }
 .passo b { display: block; font-family: var(--titulo); font-size: 28px; color: var(--roxo); text-transform: uppercase; }
+.circuito-divisor { display: block; width: min(560px, 100%); height: auto; margin: 0 auto 24px; opacity: 0.85; }
 .tela--pc .faixa { padding: 100px 160px 40px; }
 .tela--pc .faixa p { font-size: 20px; line-height: 30px; max-width: 760px; margin: 16px 0 28px; }
 .tela--pc .numeros { grid-template-columns: repeat(4, 1fr); gap: 24px; padding: 0 160px; }
@@ -287,7 +288,7 @@ def render_home(raiz_rel: str = "", prefixo_catalogo: str = "catalogo/",
             + '<div class="bloco"><h2>O que é o Lab Escola 3D</h2>'
               '<p>Um projeto de extensão da UFRJ que leva a cultura maker, o design e as tecnologias digitais para a escola pública. '
               'Trabalhamos junto com o professor, a partir das necessidades reais da sala de aula, e devolvemos tudo o que criamos como material aberto.</p></div>'
-            + '<div class="bloco"><h2>Como fazemos</h2><div class="passos-home">'
+            + f'<div class="bloco"><img class="circuito-divisor" src="{E(raiz_rel)}identidade/elementos/canva-2026/linhas-circuito_laranja.svg" alt="" aria-hidden="true"><h2>Como fazemos</h2><div class="passos-home">'
               '<div class="passo"><b>1 · Visita</b><p>Vamos à escola, ouvimos os professores e conhecemos o colaboratório.</p></div>'
               '<div class="passo"><b>2 · Produto</b><p>Criamos juntos jogos, oficinas e roteiros, testados com as turmas.</p></div>'
               '<div class="passo"><b>3 · Material aberto</b><p>Publicamos tudo aqui, para qualquer professora baixar e adaptar.</p></div></div></div>'

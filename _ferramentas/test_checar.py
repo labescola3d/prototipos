@@ -274,6 +274,44 @@ class TestChecar(unittest.TestCase):
                 self.assertIn('aria-hidden="true"', bloco, nome)
                 self.assertNotIn('class="capa"', bloco, nome)
 
+    def test_canto_nos_blocos_roxos_e_circuito_na_home(self):
+        import re
+        from gerar_canva import render_institucional
+        from gerar_institucionais import LICENCA, pagina as inst_pagina
+        from gerar_paginas import render_home
+        from gerar_produtos import PRODUTOS, pagina as prod_pagina
+
+        prod_baixar = prod_pagina(PRODUTOS[0])
+        prod_contato = prod_pagina(next(p for p in PRODUTOS if "contato" in p))
+        licenca_html = inst_pagina("Licença", LICENCA)
+        licenca_canva = render_institucional("Licença", LICENCA, "Como usar", "licenca")
+        home_html = render_home()
+
+        for nome, doc in (
+            ("produto-baixar", prod_baixar),
+            ("produto-contato", prod_contato),
+            ("licenca", licenca_html),
+            ("licenca-canva", licenca_canva),
+        ):
+            self.assertIn('class="decor-canto"', doc, nome)
+            self.assertIn("canto-icone.svg", doc, nome)
+            imgs_canto = re.findall(r'<img[^>]*class="decor-canto"[^>]*>', doc)
+            self.assertGreaterEqual(len(imgs_canto), 1, nome)
+            for tag in imgs_canto:
+                self.assertIn('alt=""', tag, nome)
+                self.assertIn('aria-hidden="true"', tag, nome)
+                self.assertNotIn('class="capa"', tag, nome)
+
+        self.assertIn('src="../../identidade/elementos/canva-2026/canto-icone.svg"', licenca_canva)
+        self.assertIn('class="circuito-divisor"', home_html)
+        self.assertIn("linhas-circuito_laranja.svg", home_html)
+        imgs_circuito = re.findall(r'<img[^>]*class="circuito-divisor"[^>]*>', home_html)
+        self.assertEqual(len(imgs_circuito), 2, "home deve ter circuito-divisor em pc e cel")
+        for tag in imgs_circuito:
+            self.assertIn('alt=""', tag)
+            self.assertIn('aria-hidden="true"', tag)
+            self.assertNotIn('class="capa"', tag)
+
 
 if __name__ == "__main__":
     unittest.main()

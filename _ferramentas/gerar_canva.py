@@ -57,6 +57,7 @@ p { margin: 0 0 20px; }
 def _ajustar_caminhos_institucional(trecho: str, pasta: str) -> str:
     """Ajusta caminhos relativos de uma página institucional para o nível canva/<slug>/."""
     trecho = trecho.replace('href="../', 'href="../../')
+    trecho = trecho.replace('src="../', 'src="../../')
     if pasta == "em-obras":
         trecho = trecho.replace('src="tom.jpg"', 'src="../../em-obras/tom.jpg"')
         trecho = trecho.replace('src="vit.jpg"', 'src="../../em-obras/vit.jpg"')
