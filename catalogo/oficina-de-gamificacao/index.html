@@ -24,7 +24,6 @@
   --cinza: #6B6B6B;
   --titulo: "Big Shoulders Display", sans-serif;
   --corpo: "Source Sans 3", sans-serif;
-  --onda: url("https://labescola3d.rio.br/wp-content/uploads/2024/10/template.svg");
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -61,10 +60,14 @@ p { font-size: 16px; line-height: 29.71px; }
 .menu .ativo { background: var(--roxo); color: var(--fundo); padding: 16px 20px; }
 .icone { width: 20px; height: 20px; }
 
-/* Onda decorativa sob o topo */
-.onda { position: absolute; left: 0; right: 0; height: 300px; background: var(--onda) center top / cover no-repeat; }
+/* Faixa gráfica decorativa sob o topo */
+.onda { position: absolute; left: 0; right: 0; height: 340px; overflow: hidden; pointer-events: none; z-index: 0; }
 .tela--pc .onda { top: 155px; }
-.tela--cel .onda { top: 110px; }
+.tela--cel .onda { top: 110px; height: 220px; }
+.padrao-topo { width: 100%; height: 100%; object-fit: cover; opacity: 0.06; }
+.mosaico-topo { position: absolute; top: 0; right: 0; height: 100%; width: auto; opacity: 0.18; }
+.tela--cel .mosaico-topo { opacity: 0.12; width: 45%; height: auto; }
+.tela main { position: relative; z-index: 1; }
 
 /* Botão: bloco único, sem flexbox no texto */
 .botao { display: inline-block; background: var(--roxo); color: var(--fundo); font-size: 12px; letter-spacing: 2px;
@@ -101,7 +104,9 @@ p { font-size: 16px; line-height: 29.71px; }
 a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, summary:focus-visible { outline: 3px solid var(--laranja-texto); outline-offset: 2px; }
 /* Página de produto — estrutura do desenho §6, igual para todos os produtos. */
 .frase { color: var(--laranja-texto); font-size: 20px; line-height: 28px; margin-top: 12px; }
-.baixar-bloco { background: var(--roxo); color: var(--fundo); }
+.baixar-bloco { position: relative; overflow: hidden; background: var(--roxo); color: var(--fundo); }
+.baixar-bloco > :not(.decor-canto) { position: relative; z-index: 1; }
+.decor-canto { position: absolute; top: 0; right: 0; width: 180px; height: 180px; opacity: 0.14; pointer-events: none; z-index: 0; }
 .baixar-bloco h2 { color: var(--fundo); }
 .baixar-bloco .meta { font-size: 14px; line-height: 22px; color: var(--roxo-claro); }
 .baixar-bloco .botao { background: var(--laranja-texto); color: var(--branco); border: 2px solid var(--branco); }
@@ -177,10 +182,10 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 <div class="alfa" style="background:#150E1F;color:#FFFFFF;font:14px/1.4 system-ui,sans-serif;padding:8px 16px;text-align:center">Protótipo em <b style="color:#E3630D">versão alfa</b> · Lab Escola 3D · <a href="../../sobre/" style="color:#FFFFFF">o que é este protótipo</a></div>
 <section class="tela tela--pc" data-document-role="page" data-label="Produto · Oficina de Gamificação · computador (1440)">
 <a class="pular" href="#conteudo-pc">Ir para o conteúdo</a><header class="topo"><a href="../../"><img class="logo" src="https://labescola3d.rio.br/wp-content/uploads/2023/09/cropped-cropped-02_simbolo-300x213.png" alt="Lab Escola 3D"></a><nav class="menu"><a class="ativo" href="../../catalogo/">Catálogo</a><a href="../../licenca/">Como usar</a><a href="../../contribuir/">Contribuir</a><a href="../../em-obras/">Sobre o Lab</a><a href="../../em-obras/"><img class="icone" src="../../_base/icones/lupa.svg" alt="Buscar no catálogo (em obras)"></a></nav></header>
-<div class="onda"></div>
+<div class="onda" aria-hidden="true"><img class="padrao-topo" src="../../identidade/elementos/canva-2026/padrao-icones_roxo.svg" alt=""><img class="mosaico-topo" src="../../identidade/elementos/canva-2026/mosaico-triangulos.svg" alt=""></div>
 <main id="conteudo-pc" tabindex="-1">
 <div class="heroi"><div><span class="selo">Oficina · 2026</span><h1 style="margin-top:16px">Oficina de Gamificação</h1><p class="frase">Uma oficina para professores vivenciarem dois jogos do LE3D e adaptarem a mecânica para a própria turma.</p></div><img class="capa" src="../../_base/capas/oficina-de-gamificacao.jpg" alt="Capa da Oficina de Gamificação para professores do Lab Escola 3D, com ilustrações de tabuleiros e dado planificado" width="800" height="450"></div>
-<div class="baixar-bloco"><div><h2>Apostila e modelos do professor</h2><p class="meta">Licença CC BY-NC-SA 4.0: uso não comercial em sala de aula, citando o LE3D e os autores. <a href="../../licenca/" style="color:inherit">Como usar →</a></p></div><div class="lista"><a class="baixar" href="apostila-roteiro-para-o-professor.docx">Apostila do professor <span>· Word · 9 páginas · 2 MB · links para os modelos no Canva</span></a><a class="baixar" href="roteiro-oficina-modelo.pdf">Roteiro da oficina (modelo) <span>· PDF · 12 páginas · 60 minutos em rotação de bases</span></a><a class="baixar" href="roteiro-oficina-modelo.odt">Roteiro da oficina para editar <span>· ODT (LibreOffice ou Word) · 3 MB</span></a><a class="baixar" href="ficha-de-planejamento.pdf">Ficha de planejamento <span>· PDF · 1 página para preencher em dupla</span></a><a class="baixar" href="kit-do-professor-a4.pdf">Kit do professor: 14 gabaritos A4 <span>· PDF · cartas, dado, quebra-cabeças e tabuleiros para imprimir</span></a></div></div>
+<div class="baixar-bloco"><img class="decor-canto" src="../../identidade/elementos/canva-2026/canto-icone.svg" alt="" aria-hidden="true"><div><h2>Apostila e modelos do professor</h2><p class="meta">Licença CC BY-NC-SA 4.0: uso não comercial em sala de aula, citando o LE3D e os autores. <a href="../../licenca/" style="color:inherit">Como usar →</a></p></div><div class="lista"><a class="baixar" href="apostila-roteiro-para-o-professor.docx">Apostila do professor <span>· Word · 9 páginas · 2 MB · links para os modelos no Canva</span></a><a class="baixar" href="roteiro-oficina-modelo.pdf">Roteiro da oficina (modelo) <span>· PDF · 12 páginas · 60 minutos em rotação de bases</span></a><a class="baixar" href="roteiro-oficina-modelo.odt">Roteiro da oficina para editar <span>· ODT (LibreOffice ou Word) · 3 MB</span></a><a class="baixar" href="ficha-de-planejamento.pdf">Ficha de planejamento <span>· PDF · 1 página para preencher em dupla</span></a><a class="baixar" href="kit-do-professor-a4.pdf">Kit do professor: 14 gabaritos A4 <span>· PDF · cartas, dado, quebra-cabeças e tabuleiros para imprimir</span></a></div></div>
 
 <div class="secao"><h2>Para quem</h2><div class="fatos"><div class="fato"><b>Professores</b><span>público</span></div><div class="fato"><b>2 jogos</b><span>vivenciados</span></div><div class="fato"><b>15 e 20 min</b><span>por ciclo de cada jogo</span></div><div class="fato"><b>Modelos</b><span>editáveis no Canva</span></div></div></div>
 <div class="secao duas"><div><h2>O que é</h2><p>Na oficina, os professores jogam o Investigadoras do Conhecimento e a Expedição Sonora e, em seguida, esboçam com um colega a adaptação de um dos jogos para a sua disciplina. A apostila mostra tudo o que o LE3D desenvolveu e sugere, elemento por elemento, como trocar o tema, o estímulo e o material.</p></div><div><h2>Como acontece</h2><ol class="passos"><li>Os professores vivenciam os dois jogos.</li><li>Em dupla, escolhem um conteúdo da sua disciplina e esboçam a adaptação.</li><li>Levam a apostila e os modelos para terminar com calma.</li><li>Testam com um colega, ajustam e aplicam na turma.</li></ol></div></div>
@@ -190,10 +195,10 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 
 <section class="tela tela--cel" data-document-role="page" data-label="Produto · Oficina de Gamificação · celular (375)">
 <a class="pular" href="#conteudo-cel">Ir para o conteúdo</a><header class="topo"><a href="../../"><img class="logo" src="https://labescola3d.rio.br/wp-content/uploads/2023/09/cropped-cropped-02_simbolo-300x213.png" alt="Lab Escola 3D"></a><details class="menu-cel"><summary><img class="icone" src="../../_base/icones/menu.svg" alt="Abrir o menu"></summary><nav><a class="ativo" href="../../catalogo/">Catálogo</a><a href="../../licenca/">Como usar</a><a href="../../contribuir/">Contribuir</a><a href="../../em-obras/">Sobre o Lab</a></nav></details></header>
-<div class="onda"></div>
+<div class="onda" aria-hidden="true"><img class="padrao-topo" src="../../identidade/elementos/canva-2026/padrao-icones_roxo.svg" alt=""><img class="mosaico-topo" src="../../identidade/elementos/canva-2026/mosaico-triangulos.svg" alt=""></div>
 <main id="conteudo-cel" tabindex="-1">
 <div class="heroi"><div><span class="selo">Oficina · 2026</span><h1 style="margin-top:16px">Oficina de Gamificação</h1><p class="frase">Uma oficina para professores vivenciarem dois jogos do LE3D e adaptarem a mecânica para a própria turma.</p></div></div>
-<div class="baixar-bloco"><div><h2>Apostila e modelos do professor</h2><p class="meta">Licença CC BY-NC-SA 4.0: uso não comercial em sala de aula, citando o LE3D e os autores. <a href="../../licenca/" style="color:inherit">Como usar →</a></p></div><div class="lista"><a class="baixar" href="apostila-roteiro-para-o-professor.docx">Apostila do professor <span>· Word · 9 páginas · 2 MB · links para os modelos no Canva</span></a><a class="baixar" href="roteiro-oficina-modelo.pdf">Roteiro da oficina (modelo) <span>· PDF · 12 páginas · 60 minutos em rotação de bases</span></a><a class="baixar" href="roteiro-oficina-modelo.odt">Roteiro da oficina para editar <span>· ODT (LibreOffice ou Word) · 3 MB</span></a><a class="baixar" href="ficha-de-planejamento.pdf">Ficha de planejamento <span>· PDF · 1 página para preencher em dupla</span></a><a class="baixar" href="kit-do-professor-a4.pdf">Kit do professor: 14 gabaritos A4 <span>· PDF · cartas, dado, quebra-cabeças e tabuleiros para imprimir</span></a></div></div>
+<div class="baixar-bloco"><img class="decor-canto" src="../../identidade/elementos/canva-2026/canto-icone.svg" alt="" aria-hidden="true"><div><h2>Apostila e modelos do professor</h2><p class="meta">Licença CC BY-NC-SA 4.0: uso não comercial em sala de aula, citando o LE3D e os autores. <a href="../../licenca/" style="color:inherit">Como usar →</a></p></div><div class="lista"><a class="baixar" href="apostila-roteiro-para-o-professor.docx">Apostila do professor <span>· Word · 9 páginas · 2 MB · links para os modelos no Canva</span></a><a class="baixar" href="roteiro-oficina-modelo.pdf">Roteiro da oficina (modelo) <span>· PDF · 12 páginas · 60 minutos em rotação de bases</span></a><a class="baixar" href="roteiro-oficina-modelo.odt">Roteiro da oficina para editar <span>· ODT (LibreOffice ou Word) · 3 MB</span></a><a class="baixar" href="ficha-de-planejamento.pdf">Ficha de planejamento <span>· PDF · 1 página para preencher em dupla</span></a><a class="baixar" href="kit-do-professor-a4.pdf">Kit do professor: 14 gabaritos A4 <span>· PDF · cartas, dado, quebra-cabeças e tabuleiros para imprimir</span></a></div></div>
 <div class="midia-cel"><img class="capa" src="../../_base/capas/oficina-de-gamificacao.jpg" alt="Capa da Oficina de Gamificação para professores do Lab Escola 3D, com ilustrações de tabuleiros e dado planificado" width="800" height="450"></div>
 
 <div class="secao"><h2>Para quem</h2><div class="fatos"><div class="fato"><b>Professores</b><span>público</span></div><div class="fato"><b>2 jogos</b><span>vivenciados</span></div><div class="fato"><b>15 e 20 min</b><span>por ciclo de cada jogo</span></div><div class="fato"><b>Modelos</b><span>editáveis no Canva</span></div></div></div>

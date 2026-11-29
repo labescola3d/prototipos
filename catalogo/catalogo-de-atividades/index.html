@@ -24,7 +24,6 @@
   --cinza: #6B6B6B;
   --titulo: "Big Shoulders Display", sans-serif;
   --corpo: "Source Sans 3", sans-serif;
-  --onda: url("https://labescola3d.rio.br/wp-content/uploads/2024/10/template.svg");
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -61,10 +60,14 @@ p { font-size: 16px; line-height: 29.71px; }
 .menu .ativo { background: var(--roxo); color: var(--fundo); padding: 16px 20px; }
 .icone { width: 20px; height: 20px; }
 
-/* Onda decorativa sob o topo */
-.onda { position: absolute; left: 0; right: 0; height: 300px; background: var(--onda) center top / cover no-repeat; }
+/* Faixa gráfica decorativa sob o topo */
+.onda { position: absolute; left: 0; right: 0; height: 340px; overflow: hidden; pointer-events: none; z-index: 0; }
 .tela--pc .onda { top: 155px; }
-.tela--cel .onda { top: 110px; }
+.tela--cel .onda { top: 110px; height: 220px; }
+.padrao-topo { width: 100%; height: 100%; object-fit: cover; opacity: 0.06; }
+.mosaico-topo { position: absolute; top: 0; right: 0; height: 100%; width: auto; opacity: 0.18; }
+.tela--cel .mosaico-topo { opacity: 0.12; width: 45%; height: auto; }
+.tela main { position: relative; z-index: 1; }
 
 /* Botão: bloco único, sem flexbox no texto */
 .botao { display: inline-block; background: var(--roxo); color: var(--fundo); font-size: 12px; letter-spacing: 2px;
@@ -101,7 +104,9 @@ p { font-size: 16px; line-height: 29.71px; }
 a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, summary:focus-visible { outline: 3px solid var(--laranja-texto); outline-offset: 2px; }
 /* Página de produto — estrutura do desenho §6, igual para todos os produtos. */
 .frase { color: var(--laranja-texto); font-size: 20px; line-height: 28px; margin-top: 12px; }
-.baixar-bloco { background: var(--roxo); color: var(--fundo); }
+.baixar-bloco { position: relative; overflow: hidden; background: var(--roxo); color: var(--fundo); }
+.baixar-bloco > :not(.decor-canto) { position: relative; z-index: 1; }
+.decor-canto { position: absolute; top: 0; right: 0; width: 180px; height: 180px; opacity: 0.14; pointer-events: none; z-index: 0; }
 .baixar-bloco h2 { color: var(--fundo); }
 .baixar-bloco .meta { font-size: 14px; line-height: 22px; color: var(--roxo-claro); }
 .baixar-bloco .botao { background: var(--laranja-texto); color: var(--branco); border: 2px solid var(--branco); }
@@ -177,10 +182,10 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 <div class="alfa" style="background:#150E1F;color:#FFFFFF;font:14px/1.4 system-ui,sans-serif;padding:8px 16px;text-align:center">Protótipo em <b style="color:#E3630D">versão alfa</b> · Lab Escola 3D · <a href="../../sobre/" style="color:#FFFFFF">o que é este protótipo</a></div>
 <section class="tela tela--pc" data-document-role="page" data-label="Produto · Catálogo de Atividades · computador (1440)">
 <a class="pular" href="#conteudo-pc">Ir para o conteúdo</a><header class="topo"><a href="../../"><img class="logo" src="https://labescola3d.rio.br/wp-content/uploads/2023/09/cropped-cropped-02_simbolo-300x213.png" alt="Lab Escola 3D"></a><nav class="menu"><a class="ativo" href="../../catalogo/">Catálogo</a><a href="../../licenca/">Como usar</a><a href="../../contribuir/">Contribuir</a><a href="../../em-obras/">Sobre o Lab</a><a href="../../em-obras/"><img class="icone" src="../../_base/icones/lupa.svg" alt="Buscar no catálogo (em obras)"></a></nav></header>
-<div class="onda"></div>
+<div class="onda" aria-hidden="true"><img class="padrao-topo" src="../../identidade/elementos/canva-2026/padrao-icones_roxo.svg" alt=""><img class="mosaico-topo" src="../../identidade/elementos/canva-2026/mosaico-triangulos.svg" alt=""></div>
 <main id="conteudo-pc" tabindex="-1">
 <div class="heroi"><div><span class="selo">Atividades</span><h1 style="margin-top:16px">Catálogo de Atividades</h1><p class="frase">Roteiros de aula maker alinhados à BNCC e à BNCC Computação, com filtros por ano e componente.</p></div><div class="reservada">Imagem em preparação · uma ficha de atividade aberta</div></div>
-<div class="baixar-bloco"><div><h2>As fichas ficam no site do Lab</h2><p class="meta">Licença CC BY-NC-SA 4.0: uso não comercial em sala de aula, citando o LE3D e os autores. <a href="../../licenca/" style="color:inherit">Como usar →</a></p></div><div><p class="aviso">O Catálogo de Atividades tem filtros por ano e por componente curricular.</p><p class="meta" style="margin-top:12px"><a class="editor" href="https://labescola3d.rio.br/fichas/" style="color:inherit;font-weight:700">Abrir o Catálogo de Atividades →</a><br>Fichas gratuitas para ler, imprimir e adaptar</p></div></div>
+<div class="baixar-bloco"><img class="decor-canto" src="../../identidade/elementos/canva-2026/canto-icone.svg" alt="" aria-hidden="true"><div><h2>As fichas ficam no site do Lab</h2><p class="meta">Licença CC BY-NC-SA 4.0: uso não comercial em sala de aula, citando o LE3D e os autores. <a href="../../licenca/" style="color:inherit">Como usar →</a></p></div><div><p class="aviso">O Catálogo de Atividades tem filtros por ano e por componente curricular.</p><p class="meta" style="margin-top:12px"><a class="editor" href="https://labescola3d.rio.br/fichas/" style="color:inherit;font-weight:700">Abrir o Catálogo de Atividades →</a><br>Fichas gratuitas para ler, imprimir e adaptar</p></div></div>
 
 <div class="secao"><h2>Para quem</h2><div class="fatos"><div class="fato"><b>Roteiros</b><span>de aula prontos</span></div><div class="fato"><b>BNCC</b><span>e BNCC Computação</span></div><div class="fato"><b>Por ano</b><span>e por componente</span></div><div class="fato"><b>Gratuito</b><span>para usar</span></div></div></div>
 <div class="secao duas"><div><h2>O que é</h2><p>Cada ficha é um roteiro de aula maker: diz o ano, o componente, as habilidades da BNCC, os pré-requisitos, as etapas da aula, os recursos e como avaliar. Serve para a professora planejar uma aula prática sem partir do zero, e pode ser adaptada à turma.</p></div><div><h2>Como usar</h2><ol class="passos"><li>Abra o catálogo e filtre pelo ano e pelo componente da sua turma.</li><li>Leia a ficha: habilidades, etapas e recursos.</li><li>Separe o material e ajuste a complexidade à turma.</li><li>Aplique e, se quiser, conte para o Lab como foi.</li></ol></div></div>
@@ -190,10 +195,10 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 
 <section class="tela tela--cel" data-document-role="page" data-label="Produto · Catálogo de Atividades · celular (375)">
 <a class="pular" href="#conteudo-cel">Ir para o conteúdo</a><header class="topo"><a href="../../"><img class="logo" src="https://labescola3d.rio.br/wp-content/uploads/2023/09/cropped-cropped-02_simbolo-300x213.png" alt="Lab Escola 3D"></a><details class="menu-cel"><summary><img class="icone" src="../../_base/icones/menu.svg" alt="Abrir o menu"></summary><nav><a class="ativo" href="../../catalogo/">Catálogo</a><a href="../../licenca/">Como usar</a><a href="../../contribuir/">Contribuir</a><a href="../../em-obras/">Sobre o Lab</a></nav></details></header>
-<div class="onda"></div>
+<div class="onda" aria-hidden="true"><img class="padrao-topo" src="../../identidade/elementos/canva-2026/padrao-icones_roxo.svg" alt=""><img class="mosaico-topo" src="../../identidade/elementos/canva-2026/mosaico-triangulos.svg" alt=""></div>
 <main id="conteudo-cel" tabindex="-1">
 <div class="heroi"><div><span class="selo">Atividades</span><h1 style="margin-top:16px">Catálogo de Atividades</h1><p class="frase">Roteiros de aula maker alinhados à BNCC e à BNCC Computação, com filtros por ano e componente.</p></div></div>
-<div class="baixar-bloco"><div><h2>As fichas ficam no site do Lab</h2><p class="meta">Licença CC BY-NC-SA 4.0: uso não comercial em sala de aula, citando o LE3D e os autores. <a href="../../licenca/" style="color:inherit">Como usar →</a></p></div><div><p class="aviso">O Catálogo de Atividades tem filtros por ano e por componente curricular.</p><p class="meta" style="margin-top:12px"><a class="editor" href="https://labescola3d.rio.br/fichas/" style="color:inherit;font-weight:700">Abrir o Catálogo de Atividades →</a><br>Fichas gratuitas para ler, imprimir e adaptar</p></div></div>
+<div class="baixar-bloco"><img class="decor-canto" src="../../identidade/elementos/canva-2026/canto-icone.svg" alt="" aria-hidden="true"><div><h2>As fichas ficam no site do Lab</h2><p class="meta">Licença CC BY-NC-SA 4.0: uso não comercial em sala de aula, citando o LE3D e os autores. <a href="../../licenca/" style="color:inherit">Como usar →</a></p></div><div><p class="aviso">O Catálogo de Atividades tem filtros por ano e por componente curricular.</p><p class="meta" style="margin-top:12px"><a class="editor" href="https://labescola3d.rio.br/fichas/" style="color:inherit;font-weight:700">Abrir o Catálogo de Atividades →</a><br>Fichas gratuitas para ler, imprimir e adaptar</p></div></div>
 <div class="midia-cel"><div class="reservada">Imagem em preparação · uma ficha de atividade aberta</div></div>
 
 <div class="secao"><h2>Para quem</h2><div class="fatos"><div class="fato"><b>Roteiros</b><span>de aula prontos</span></div><div class="fato"><b>BNCC</b><span>e BNCC Computação</span></div><div class="fato"><b>Por ano</b><span>e por componente</span></div><div class="fato"><b>Gratuito</b><span>para usar</span></div></div></div>

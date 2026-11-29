@@ -24,7 +24,6 @@
   --cinza: #6B6B6B;
   --titulo: "Big Shoulders Display", sans-serif;
   --corpo: "Source Sans 3", sans-serif;
-  --onda: url("https://labescola3d.rio.br/wp-content/uploads/2024/10/template.svg");
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -61,10 +60,14 @@ p { font-size: 16px; line-height: 29.71px; }
 .menu .ativo { background: var(--roxo); color: var(--fundo); padding: 16px 20px; }
 .icone { width: 20px; height: 20px; }
 
-/* Onda decorativa sob o topo */
-.onda { position: absolute; left: 0; right: 0; height: 300px; background: var(--onda) center top / cover no-repeat; }
+/* Faixa gráfica decorativa sob o topo */
+.onda { position: absolute; left: 0; right: 0; height: 340px; overflow: hidden; pointer-events: none; z-index: 0; }
 .tela--pc .onda { top: 155px; }
-.tela--cel .onda { top: 110px; }
+.tela--cel .onda { top: 110px; height: 220px; }
+.padrao-topo { width: 100%; height: 100%; object-fit: cover; opacity: 0.06; }
+.mosaico-topo { position: absolute; top: 0; right: 0; height: 100%; width: auto; opacity: 0.18; }
+.tela--cel .mosaico-topo { opacity: 0.12; width: 45%; height: auto; }
+.tela main { position: relative; z-index: 1; }
 
 /* Botão: bloco único, sem flexbox no texto */
 .botao { display: inline-block; background: var(--roxo); color: var(--fundo); font-size: 12px; letter-spacing: 2px;
@@ -101,7 +104,9 @@ p { font-size: 16px; line-height: 29.71px; }
 a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, summary:focus-visible { outline: 3px solid var(--laranja-texto); outline-offset: 2px; }
 /* Página de produto — estrutura do desenho §6, igual para todos os produtos. */
 .frase { color: var(--laranja-texto); font-size: 20px; line-height: 28px; margin-top: 12px; }
-.baixar-bloco { background: var(--roxo); color: var(--fundo); }
+.baixar-bloco { position: relative; overflow: hidden; background: var(--roxo); color: var(--fundo); }
+.baixar-bloco > :not(.decor-canto) { position: relative; z-index: 1; }
+.decor-canto { position: absolute; top: 0; right: 0; width: 180px; height: 180px; opacity: 0.14; pointer-events: none; z-index: 0; }
 .baixar-bloco h2 { color: var(--fundo); }
 .baixar-bloco .meta { font-size: 14px; line-height: 22px; color: var(--roxo-claro); }
 .baixar-bloco .botao { background: var(--laranja-texto); color: var(--branco); border: 2px solid var(--branco); }
@@ -177,10 +182,10 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 <div class="alfa" style="background:#150E1F;color:#FFFFFF;font:14px/1.4 system-ui,sans-serif;padding:8px 16px;text-align:center">Protótipo em <b style="color:#E3630D">versão alfa</b> · Lab Escola 3D · <a href="../../sobre/" style="color:#FFFFFF">o que é este protótipo</a></div>
 <section class="tela tela--pc" data-document-role="page" data-label="Produto · Visitas COPPEi · computador (1440)">
 <a class="pular" href="#conteudo-pc">Ir para o conteúdo</a><header class="topo"><a href="../../"><img class="logo" src="https://labescola3d.rio.br/wp-content/uploads/2023/09/cropped-cropped-02_simbolo-300x213.png" alt="Lab Escola 3D"></a><nav class="menu"><a class="ativo" href="../../catalogo/">Catálogo</a><a href="../../licenca/">Como usar</a><a href="../../contribuir/">Contribuir</a><a href="../../em-obras/">Sobre o Lab</a><a href="../../em-obras/"><img class="icone" src="../../_base/icones/lupa.svg" alt="Buscar no catálogo (em obras)"></a></nav></header>
-<div class="onda"></div>
+<div class="onda" aria-hidden="true"><img class="padrao-topo" src="../../identidade/elementos/canva-2026/padrao-icones_roxo.svg" alt=""><img class="mosaico-topo" src="../../identidade/elementos/canva-2026/mosaico-triangulos.svg" alt=""></div>
 <main id="conteudo-pc" tabindex="-1">
 <div class="heroi"><div><span class="selo">Visita</span><h1 style="margin-top:16px">Visitas COPPEi</h1><p class="frase">Como é a visita ao Lab na COPPE: peças 3D, jogos de Humanas e de Exatas, e como a sua escola pode pedir a dela.</p></div><div class="reservada">Imagem em preparação · a sala i118 montada com as três mesas</div></div>
-<div class="baixar-bloco"><div><h2>Quer levar a sua turma?</h2><p class="meta">A escola pode pedir uma visita à Diretoria de Extensão da COPPE/UFRJ. Contato: [a confirmar].</p></div><div class="lista"><a class="baixar-link" href="../antropolojogo/">Antropolojogo →</a><a class="baixar-link" href="../investigadoras-do-conhecimento/">Investigadoras do Conhecimento →</a><a class="baixar-link" href="../expedicao-sonora/">Expedição Sonora →</a><a class="baixar-link" href="https://ludopedia.com.br/jogo/atraves-do-espelho">Através do Espelho (na Ludopédia) →</a></div></div>
+<div class="baixar-bloco"><img class="decor-canto" src="../../identidade/elementos/canva-2026/canto-icone.svg" alt="" aria-hidden="true"><div><h2>Quer levar a sua turma?</h2><p class="meta">A escola pode pedir uma visita à Diretoria de Extensão da COPPE/UFRJ. Contato: [a confirmar].</p></div><div class="lista"><a class="baixar-link" href="../antropolojogo/">Antropolojogo →</a><a class="baixar-link" href="../investigadoras-do-conhecimento/">Investigadoras do Conhecimento →</a><a class="baixar-link" href="../expedicao-sonora/">Expedição Sonora →</a><a class="baixar-link" href="https://ludopedia.com.br/jogo/atraves-do-espelho">Através do Espelho (na Ludopédia) →</a></div></div>
 
 <div class="secao"><h2>Para quem</h2><div class="fatos"><div class="fato"><b>Escolas</b><span>público</span></div><div class="fato"><b>3 mesas</b><span>de atividades</span></div><div class="fato"><b>4 jogos</b><span>para experimentar</span></div><div class="fato"><b>Sala i118</b><span>Centro de Tecnologia da UFRJ</span></div></div></div>
 <div class="secao duas"><div><h2>O que é</h2><p>Nas Visitas COPPEi, turmas e professores conhecem o Lab Escola 3D numa sala montada com três mesas: peças impressas em 3D, jogos de Humanas e jogos de Exatas e Artes. Os visitantes jogam, perguntam e saem sabendo onde encontrar os materiais gratuitos.</p></div><div><h2>O percurso</h2><ol class="passos"><li>Recepção na mesa do Lab: apresentações e boas-vindas.</li><li>Peças em 3D: a Terra é plana? Onde fica o cérebro? Qual o lado de fora da fita de Möbius?</li><li>Jogos de Humanas: Antropolojogo e Investigadoras do Conhecimento.</li><li>Jogos de Exatas e Artes: Através do Espelho e Expedição Sonora.</li><li>Encerramento: os visitantes exploram livremente as mesas.</li></ol></div></div>
@@ -190,10 +195,10 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 
 <section class="tela tela--cel" data-document-role="page" data-label="Produto · Visitas COPPEi · celular (375)">
 <a class="pular" href="#conteudo-cel">Ir para o conteúdo</a><header class="topo"><a href="../../"><img class="logo" src="https://labescola3d.rio.br/wp-content/uploads/2023/09/cropped-cropped-02_simbolo-300x213.png" alt="Lab Escola 3D"></a><details class="menu-cel"><summary><img class="icone" src="../../_base/icones/menu.svg" alt="Abrir o menu"></summary><nav><a class="ativo" href="../../catalogo/">Catálogo</a><a href="../../licenca/">Como usar</a><a href="../../contribuir/">Contribuir</a><a href="../../em-obras/">Sobre o Lab</a></nav></details></header>
-<div class="onda"></div>
+<div class="onda" aria-hidden="true"><img class="padrao-topo" src="../../identidade/elementos/canva-2026/padrao-icones_roxo.svg" alt=""><img class="mosaico-topo" src="../../identidade/elementos/canva-2026/mosaico-triangulos.svg" alt=""></div>
 <main id="conteudo-cel" tabindex="-1">
 <div class="heroi"><div><span class="selo">Visita</span><h1 style="margin-top:16px">Visitas COPPEi</h1><p class="frase">Como é a visita ao Lab na COPPE: peças 3D, jogos de Humanas e de Exatas, e como a sua escola pode pedir a dela.</p></div></div>
-<div class="baixar-bloco"><div><h2>Quer levar a sua turma?</h2><p class="meta">A escola pode pedir uma visita à Diretoria de Extensão da COPPE/UFRJ. Contato: [a confirmar].</p></div><div class="lista"><a class="baixar-link" href="../antropolojogo/">Antropolojogo →</a><a class="baixar-link" href="../investigadoras-do-conhecimento/">Investigadoras do Conhecimento →</a><a class="baixar-link" href="../expedicao-sonora/">Expedição Sonora →</a><a class="baixar-link" href="https://ludopedia.com.br/jogo/atraves-do-espelho">Através do Espelho (na Ludopédia) →</a></div></div>
+<div class="baixar-bloco"><img class="decor-canto" src="../../identidade/elementos/canva-2026/canto-icone.svg" alt="" aria-hidden="true"><div><h2>Quer levar a sua turma?</h2><p class="meta">A escola pode pedir uma visita à Diretoria de Extensão da COPPE/UFRJ. Contato: [a confirmar].</p></div><div class="lista"><a class="baixar-link" href="../antropolojogo/">Antropolojogo →</a><a class="baixar-link" href="../investigadoras-do-conhecimento/">Investigadoras do Conhecimento →</a><a class="baixar-link" href="../expedicao-sonora/">Expedição Sonora →</a><a class="baixar-link" href="https://ludopedia.com.br/jogo/atraves-do-espelho">Através do Espelho (na Ludopédia) →</a></div></div>
 <div class="midia-cel"><div class="reservada">Imagem em preparação · a sala i118 montada com as três mesas</div></div>
 
 <div class="secao"><h2>Para quem</h2><div class="fatos"><div class="fato"><b>Escolas</b><span>público</span></div><div class="fato"><b>3 mesas</b><span>de atividades</span></div><div class="fato"><b>4 jogos</b><span>para experimentar</span></div><div class="fato"><b>Sala i118</b><span>Centro de Tecnologia da UFRJ</span></div></div></div>

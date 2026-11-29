@@ -24,7 +24,6 @@
   --cinza: #6B6B6B;
   --titulo: "Big Shoulders Display", sans-serif;
   --corpo: "Source Sans 3", sans-serif;
-  --onda: url("https://labescola3d.rio.br/wp-content/uploads/2024/10/template.svg");
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -61,10 +60,14 @@ p { font-size: 16px; line-height: 29.71px; }
 .menu .ativo { background: var(--roxo); color: var(--fundo); padding: 16px 20px; }
 .icone { width: 20px; height: 20px; }
 
-/* Onda decorativa sob o topo */
-.onda { position: absolute; left: 0; right: 0; height: 300px; background: var(--onda) center top / cover no-repeat; }
+/* Faixa gráfica decorativa sob o topo */
+.onda { position: absolute; left: 0; right: 0; height: 340px; overflow: hidden; pointer-events: none; z-index: 0; }
 .tela--pc .onda { top: 155px; }
-.tela--cel .onda { top: 110px; }
+.tela--cel .onda { top: 110px; height: 220px; }
+.padrao-topo { width: 100%; height: 100%; object-fit: cover; opacity: 0.06; }
+.mosaico-topo { position: absolute; top: 0; right: 0; height: 100%; width: auto; opacity: 0.18; }
+.tela--cel .mosaico-topo { opacity: 0.12; width: 45%; height: auto; }
+.tela main { position: relative; z-index: 1; }
 
 /* Botão: bloco único, sem flexbox no texto */
 .botao { display: inline-block; background: var(--roxo); color: var(--fundo); font-size: 12px; letter-spacing: 2px;
@@ -101,7 +104,9 @@ p { font-size: 16px; line-height: 29.71px; }
 a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, summary:focus-visible { outline: 3px solid var(--laranja-texto); outline-offset: 2px; }
 /* Página de produto — estrutura do desenho §6, igual para todos os produtos. */
 .frase { color: var(--laranja-texto); font-size: 20px; line-height: 28px; margin-top: 12px; }
-.baixar-bloco { background: var(--roxo); color: var(--fundo); }
+.baixar-bloco { position: relative; overflow: hidden; background: var(--roxo); color: var(--fundo); }
+.baixar-bloco > :not(.decor-canto) { position: relative; z-index: 1; }
+.decor-canto { position: absolute; top: 0; right: 0; width: 180px; height: 180px; opacity: 0.14; pointer-events: none; z-index: 0; }
 .baixar-bloco h2 { color: var(--fundo); }
 .baixar-bloco .meta { font-size: 14px; line-height: 22px; color: var(--roxo-claro); }
 .baixar-bloco .botao { background: var(--laranja-texto); color: var(--branco); border: 2px solid var(--branco); }
@@ -177,10 +182,10 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 <div class="alfa" style="background:#150E1F;color:#FFFFFF;font:14px/1.4 system-ui,sans-serif;padding:8px 16px;text-align:center">Protótipo em <b style="color:#E3630D">versão alfa</b> · Lab Escola 3D · <a href="../../sobre/" style="color:#FFFFFF">o que é este protótipo</a></div>
 <section class="tela tela--pc" data-document-role="page" data-label="Produto · Investigadoras do conhecimento · computador (1440)">
 <a class="pular" href="#conteudo-pc">Ir para o conteúdo</a><header class="topo"><a href="../../"><img class="logo" src="https://labescola3d.rio.br/wp-content/uploads/2023/09/cropped-cropped-02_simbolo-300x213.png" alt="Lab Escola 3D"></a><nav class="menu"><a class="ativo" href="../../catalogo/">Catálogo</a><a href="../../licenca/">Como usar</a><a href="../../contribuir/">Contribuir</a><a href="../../em-obras/">Sobre o Lab</a><a href="../../em-obras/"><img class="icone" src="../../_base/icones/lupa.svg" alt="Buscar no catálogo (em obras)"></a></nav></header>
-<div class="onda"></div>
+<div class="onda" aria-hidden="true"><img class="padrao-topo" src="../../identidade/elementos/canva-2026/padrao-icones_roxo.svg" alt=""><img class="mosaico-topo" src="../../identidade/elementos/canva-2026/mosaico-triangulos.svg" alt=""></div>
 <main id="conteudo-pc" tabindex="-1">
 <div class="heroi"><div><span class="selo">Jogo · 2026</span><h1 style="margin-top:16px">Investigadoras do conhecimento</h1><p class="frase">Um jogo de pistas para a turma descobrir as grandes mulheres brasileiras da ciência, da arte, da política e do esporte.</p></div><img class="capa" src="../../_base/capas/investigadoras-do-conhecimento.jpg" alt="Arte do jogo Investigadoras do conhecimento: silhueta azul sobre explosão laranja e ponto de interrogação em fundo azul" width="800" height="450"></div>
-<div class="baixar-bloco"><div><h2>Baixe e jogue com a sua turma</h2><p class="meta">Licença CC BY-NC-SA 4.0: uso não comercial em sala de aula, citando o LE3D e os autores. <a href="../../licenca/" style="color:inherit">Como usar →</a></p></div><div class="lista"><a class="baixar" href="https://labescola3d.rio.br/wp-content/uploads/2026/11/Investigadoras_do_Conhecimento_PnP_v0.pdf">Baixar o kit <span>· Kit para imprimir (print and play) · PDF · 5 páginas · 1 MB</span></a><a class="baixar" href="consultor-de-campo.html">Abrir o Consultor de Campo <span>· As fichas no celular de quem conduz o jogo · HTML · 1 MB · funciona sem internet</span></a><p class="meta" style="margin-top:12px"><a class="editor" href="editor/" style="color:inherit;font-weight:700">Crie sua investigadora →</a><br>Troque o perfil e as pistas e imprima o card no navegador</p></div></div>
+<div class="baixar-bloco"><img class="decor-canto" src="../../identidade/elementos/canva-2026/canto-icone.svg" alt="" aria-hidden="true"><div><h2>Baixe e jogue com a sua turma</h2><p class="meta">Licença CC BY-NC-SA 4.0: uso não comercial em sala de aula, citando o LE3D e os autores. <a href="../../licenca/" style="color:inherit">Como usar →</a></p></div><div class="lista"><a class="baixar" href="https://labescola3d.rio.br/wp-content/uploads/2026/11/Investigadoras_do_Conhecimento_PnP_v0.pdf">Baixar o kit <span>· Kit para imprimir (print and play) · PDF · 5 páginas · 1 MB</span></a><a class="baixar" href="consultor-de-campo.html">Abrir o Consultor de Campo <span>· As fichas no celular de quem conduz o jogo · HTML · 1 MB · funciona sem internet</span></a><p class="meta" style="margin-top:12px"><a class="editor" href="editor/" style="color:inherit;font-weight:700">Crie sua investigadora →</a><br>Troque o perfil e as pistas e imprima o card no navegador</p></div></div>
 
 <div class="secao"><h2>Para quem</h2><div class="fatos"><div class="fato"><b>[a confirmar]</b><span>ano escolar</span></div><div class="fato"><b>5 a 10 pessoas</b><span>por grupo</span></div><div class="fato"><b>5 a 10 min</b><span>por rodada</span></div><div class="fato"><b>6 eixos</b><span>31 fichas</span></div></div></div>
 <div class="secao duas"><div><h2>O que é</h2><p>Um jogo que transforma o Método Científico em uma investigação. A figura de quem faz ciência não se resume ao “homem branco de jaleco”: com histórias reais, o jogo dá visibilidade às mulheres brasileiras que transformaram a ciência, a cultura e a sociedade, e fortalece a autoestima e a autonomia das estudantes.</p></div><div><h2>Como se joga</h2><ol class="passos"><li>O grupo rola o dado especial, que revela um eixo e a silhueta de uma homenageada.</li><li>A mediadora lê até três pistas, da mais difícil para a mais fácil.</li><li>O grupo junta as evidências e dá um palpite.</li><li>Todo mundo ganha um incentivo por participar; quem acerta leva um prêmio extra.</li></ol></div></div>
@@ -190,10 +195,10 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 
 <section class="tela tela--cel" data-document-role="page" data-label="Produto · Investigadoras do conhecimento · celular (375)">
 <a class="pular" href="#conteudo-cel">Ir para o conteúdo</a><header class="topo"><a href="../../"><img class="logo" src="https://labescola3d.rio.br/wp-content/uploads/2023/09/cropped-cropped-02_simbolo-300x213.png" alt="Lab Escola 3D"></a><details class="menu-cel"><summary><img class="icone" src="../../_base/icones/menu.svg" alt="Abrir o menu"></summary><nav><a class="ativo" href="../../catalogo/">Catálogo</a><a href="../../licenca/">Como usar</a><a href="../../contribuir/">Contribuir</a><a href="../../em-obras/">Sobre o Lab</a></nav></details></header>
-<div class="onda"></div>
+<div class="onda" aria-hidden="true"><img class="padrao-topo" src="../../identidade/elementos/canva-2026/padrao-icones_roxo.svg" alt=""><img class="mosaico-topo" src="../../identidade/elementos/canva-2026/mosaico-triangulos.svg" alt=""></div>
 <main id="conteudo-cel" tabindex="-1">
 <div class="heroi"><div><span class="selo">Jogo · 2026</span><h1 style="margin-top:16px">Investigadoras do conhecimento</h1><p class="frase">Um jogo de pistas para a turma descobrir as grandes mulheres brasileiras da ciência, da arte, da política e do esporte.</p></div></div>
-<div class="baixar-bloco"><div><h2>Baixe e jogue com a sua turma</h2><p class="meta">Licença CC BY-NC-SA 4.0: uso não comercial em sala de aula, citando o LE3D e os autores. <a href="../../licenca/" style="color:inherit">Como usar →</a></p></div><div class="lista"><a class="baixar" href="https://labescola3d.rio.br/wp-content/uploads/2026/11/Investigadoras_do_Conhecimento_PnP_v0.pdf">Baixar o kit <span>· Kit para imprimir (print and play) · PDF · 5 páginas · 1 MB</span></a><a class="baixar" href="consultor-de-campo.html">Abrir o Consultor de Campo <span>· As fichas no celular de quem conduz o jogo · HTML · 1 MB · funciona sem internet</span></a><p class="meta" style="margin-top:12px"><a class="editor" href="editor/" style="color:inherit;font-weight:700">Crie sua investigadora →</a><br>Troque o perfil e as pistas e imprima o card no navegador</p></div></div>
+<div class="baixar-bloco"><img class="decor-canto" src="../../identidade/elementos/canva-2026/canto-icone.svg" alt="" aria-hidden="true"><div><h2>Baixe e jogue com a sua turma</h2><p class="meta">Licença CC BY-NC-SA 4.0: uso não comercial em sala de aula, citando o LE3D e os autores. <a href="../../licenca/" style="color:inherit">Como usar →</a></p></div><div class="lista"><a class="baixar" href="https://labescola3d.rio.br/wp-content/uploads/2026/11/Investigadoras_do_Conhecimento_PnP_v0.pdf">Baixar o kit <span>· Kit para imprimir (print and play) · PDF · 5 páginas · 1 MB</span></a><a class="baixar" href="consultor-de-campo.html">Abrir o Consultor de Campo <span>· As fichas no celular de quem conduz o jogo · HTML · 1 MB · funciona sem internet</span></a><p class="meta" style="margin-top:12px"><a class="editor" href="editor/" style="color:inherit;font-weight:700">Crie sua investigadora →</a><br>Troque o perfil e as pistas e imprima o card no navegador</p></div></div>
 <div class="midia-cel"><img class="capa" src="../../_base/capas/investigadoras-do-conhecimento.jpg" alt="Arte do jogo Investigadoras do conhecimento: silhueta azul sobre explosão laranja e ponto de interrogação em fundo azul" width="800" height="450"></div>
 
 <div class="secao"><h2>Para quem</h2><div class="fatos"><div class="fato"><b>[a confirmar]</b><span>ano escolar</span></div><div class="fato"><b>5 a 10 pessoas</b><span>por grupo</span></div><div class="fato"><b>5 a 10 min</b><span>por rodada</span></div><div class="fato"><b>6 eixos</b><span>31 fichas</span></div></div></div>
