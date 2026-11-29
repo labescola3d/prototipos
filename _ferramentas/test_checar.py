@@ -443,6 +443,22 @@ class TestChecar(unittest.TestCase):
         self.assertNotIn("@media", canva_sobre)
         self.assertNotIn("<script", canva_sobre)
 
+    def test_editores_e_sobre_tem_lupa_e_link_sobre_o_lab(self):
+        raiz = os.path.dirname(os.path.dirname(BASE))
+        alvos = (
+            (os.path.join(raiz, "sobre", "index.html"), "../"),
+            (os.path.join(raiz, "catalogo", "investigadoras-do-conhecimento", "editor", "index.html"), "../../../"),
+            (os.path.join(raiz, "catalogo", "expedicao-sonora", "editor", "index.html"), "../../../"),
+        )
+        for caminho, pref in alvos:
+            with open(caminho, encoding="utf-8") as f:
+                doc = f.read()
+            self.assertIn(f'href="{pref}sobre-o-lab/"', doc, caminho)
+            self.assertNotIn(f'href="{pref}em-obras/"', doc, caminho)
+            self.assertIn(f'<a class="lupa" href="{pref}catalogo/?buscar=1"', doc, caminho)
+            self.assertIn("min-width:44px;min-height:44px", doc, caminho)
+            self.assertIn(f'{pref}_base/icones/lupa.svg', doc, caminho)
+
 
 if __name__ == "__main__":
     unittest.main()
